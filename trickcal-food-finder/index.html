@@ -28,11 +28,12 @@ header{background:var(--pink);color:#fff;padding:28px 16px 22px}
 header h1{font-size:clamp(32px,6vw,48px)}
 header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-#q{flex:1 1 220px;font:inherit;font-size:17px;padding:12px 16px;min-height:48px;border:0;border-radius:999px;background:#fff;color:#3a2a3f;outline:none}
+.qw{flex:1 1 220px;position:relative;display:flex}
+#q{flex:1;padding-right:96px!important;font:inherit;font-size:17px;padding:12px 16px;min-height:48px;border:0;border-radius:999px;background:#fff;color:#3a2a3f;outline:none}
 #q:focus-visible{box-shadow:0 0 0 3px #3a2a3f}
 #clear{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#3a2a3f;color:#fff;cursor:pointer}
 #clear:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#count{font-weight:700}
+#count{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-weight:700;font-size:14px;color:#8a7690;pointer-events:none}
 .src{margin:16px 0 0;font-size:14px;line-height:1.45;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 14px}.src p{margin:4px 0}.src a{color:#fff;font-weight:700}
 .key{display:flex;gap:8px;flex-wrap:wrap}
 .key button{font:inherit;font-weight:700;font-size:15px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
@@ -54,14 +55,13 @@ header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 <button type="button" id="m-c" data-m="c" aria-pressed="true">Characters</button>
 <button type="button" id="m-f" data-m="f" aria-pressed="false">Foods</button>
 </div>
-<input id="q" type="search" placeholder="Search character, e.g. Kommy" autocomplete="off" aria-label="Search by character name">
+<label class="qw"><input id="q" type="search" placeholder="Search character, e.g. Kommy" autocomplete="off" aria-label="Search by character name"><span id="count" aria-live="polite"></span></label>
 <button id="clear" type="button">Clear</button>
 <div class="key" role="group" aria-label="Show food groups">
 <button type="button" class="love" data-k="love" aria-pressed="true"><img src="s/love.webp" alt="">Loved</button>
 <button type="button" class="like" data-k="like" aria-pressed="true"><img src="s/like.webp" alt="">Liked</button>
 <button type="button" class="hate" data-k="hate" aria-pressed="true"><img src="s/hate.webp" alt="">Disliked</button>
 </div>
-<span id="count"></span>
 </div>
 <div class="src">
 <p><b>Sources:</b> food preferences, food icons and character portraits from <a href="https://lootandwaifus.com/trickcal-chibi-go-favorite-foods/">Trickcal favorite foods &amp; Fab Lab resources</a> on Loot &amp; Waifus, by Sefhi (collected December 2026). Page source on <a href="https://github.com/n3tn0de/slop/tree/main/trickcal-food-finder">GitHub</a>.</p>
@@ -105,7 +105,7 @@ let F=[],C=[];
 const S={love:['Loved','Loved by'],like:['Liked','Liked by'],hate:['Disliked','Disliked by']};
 let mode='c',R=[];
 const chip=i=>`<span class="f"><img src="i/${i}.webp" alt="" loading="lazy">${esc(F[i][0])}<small>${esc(F[i][1])}</small></span>`;
-const pchip=i=>`<span class="f p">${C[i][4]!=null?`<img src="p/${C[i][4]}.webp" alt="" loading="lazy">`:''}${esc(C[i][0])}</span>`;
+const pchip=i=>`<span class="f p">${C[i][4]!=null?`<img src="p/${C[i][4]}.webp" alt="">`:''}${esc(C[i][0])}</span>`;
 const row=(cls,ids,fn,by)=>`<div class="r ${cls}"><b><img src="s/${cls}.webp" alt="">${S[cls][by?1:0]}</b>${ids.length?`<div class="fs">${ids.map(fn).join('')}</div>`:'<span class="none">None</span>'}</div>`;
 const card=c=>`<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp" alt="" loading="lazy">`:''}<h2>${esc(c[0])}</h2></header>${row('love',c[1],chip)}${row('like',c[2],chip)}${row('hate',c[3],chip)}</article>`;
 const fcard=i=>`<article class="c"><header><img src="i/${i}.webp" alt="" loading="lazy" style="background:none"><h2>${esc(F[i][0])}<small>${esc(F[i][1])}</small></h2></header>${row('love',R[i][0],pchip,1)}${row('like',R[i][1],pchip,1)}${row('hate',R[i][2],pchip,1)}</article>`;
