@@ -190,9 +190,8 @@ const okA=a=>{if(!a)return !sel.some(x=>x.size);return FG.every(([,idx],gi)=>{co
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===fr){sel.forEach(x=>x.clear());fl.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));keys.forEach(x=>x.setAttribute('aria-pressed','true'));applyKeys()}else{const S=sel[+b.dataset.g],k=b.dataset.k;S.has(k)?S.delete(k):S.add(k);b.setAttribute('aria-pressed',String(S.has(k)))}frs();draw()});
 const frs=()=>{const n=sel.reduce((a,x)=>a+x.size,0)+keys.filter(x=>x.getAttribute('aria-pressed')==='false').length;fr.disabled=!n;const tn=document.getElementById('tn');tn.textContent=n||'';tn.title=n?n+' active':'';tn.style.display=n?'inline-block':'none'};
 const tog=document.getElementById('tog'),low=document.getElementById('lower');
-const setT=o=>{tog.setAttribute('aria-expanded',String(o));low.hidden=!o;try{localStorage.setItem('tc-c',o?'1':'0')}catch(e){}};
+const setT=o=>{tog.setAttribute('aria-expanded',String(o));low.hidden=!o};
 tog.addEventListener('click',()=>setT(tog.getAttribute('aria-expanded')!=='true'));
-try{if(localStorage.getItem('tc-c')==='0')setT(false)}catch(e){}
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]/g,'');
 const fOrder=()=>F.map((f,i)=>i).sort((a,b)=>F[a][0].localeCompare(F[b][0]));
 function draw(){
