@@ -86,6 +86,13 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .mode button[aria-pressed=true]{background:#fff;color:#3a2a3f}
 .mode button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
 .key button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+.srt{margin-top:10px}.srt[hidden]{display:none}
+.seg{display:flex;background:rgba(0,0,0,.18);border-radius:999px;padding:4px}
+.seg button{font:inherit;font-weight:700;font-size:15px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--white);cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#3a2a3f}
+.seg button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+.f.love{background:var(--love)}.f.like{background:var(--like)}.f.hate{background:var(--hate)}
+.f .st{width:22px;height:auto;flex:none;margin-left:auto}.f .st+.pt{margin-left:4px}
 .key .love{background:var(--love);--btn:var(--love)}.key .like{background:var(--like);--btn:var(--like)}.key .hate{background:var(--hate);--btn:var(--hate)}
 </style>
 <header><div class="wrap">
@@ -109,6 +116,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 <button type="button" class="like" data-k="like" aria-pressed="true"><img src="s/like.webp" alt="">Liked</button>
 <button type="button" class="hate" data-k="hate" aria-pressed="true"><img src="s/hate.webp" alt="">Disliked</button>
 </div>
+<div class="key srt" id="srt" role="group" aria-label="Sort foods in cards"><span class="kl">Sort</span><div class="seg"><button type="button" data-s="r" aria-pressed="true">Rarity</button><button type="button" data-s="p" aria-pressed="false">Most points</button></div></div>
 <div class="flt" id="flt" aria-label="Filter apostles"></div></div>
 <div class="side"><div class="src">
 <p><b>Sources</b> (collected December 2026):</p>
@@ -190,14 +198,17 @@ let mode='c',R=[],GR=[];
 const GN=['Common','Uncommon','Rare','Legendary','Ultimate'];
 const PT={love:[null,46,64,82,100],like:[25,40,55,70,85],hate:[15,20,25,30,35]};
 const pt=(k,i)=>{const v=GR[i]==null?null:PT[k][GR[i]];return v==null?'':`<span class="pt">+${v}</span>`};
-const chip=(i,k)=>`<span class="f"><img src="i/${i}.webp" alt="" loading="lazy"><span>${esc(F[i][0])}<small>${esc(F[i][1])}${GR[i]!=null?' · '+GN[GR[i]]:''}</small></span>${pt(k,i)}</span>`;
+const chip=(i,k,fl)=>`<span class="f${fl?' '+k:''}"><img src="i/${i}.webp" alt="" loading="lazy"><span>${esc(F[i][0])}<small>${esc(F[i][1])}${GR[i]!=null?' · '+GN[GR[i]]:''}</small></span>${fl?`<img class="st" src="s/${k}.webp" alt="${S[k][0]}" title="${S[k][0]}">`:''}${pt(k,i)}</span>`;
 const pchip=i=>`<span class="f p">${C[i][4]!=null?`<img src="p/${C[i][4]}.webp" alt="">`:''}${esc(C[i][0])}</span>`;
 const row=(cls,ids,fn,by,fi)=>`<div class="r ${cls}"><b><img src="s/${cls}.webp" alt="">${S[cls][by?1:0]}${by?pt(cls,fi):''}</b>${ids.length?`<div class="fs">${(by?ids:[...ids].sort((x,y)=>(GR[y]??0)-(GR[x]??0))).map(x=>fn(x,cls)).join('')}</div>`:'<span class="none">None</span>'}</div>`;
 const TL={elves:'Elf',dragons:'Dragon',phantoms:'Phantom',witches:'Witch',elementals:'Elemental',werebeasts:'Werebeast',sprites:'Sprite',mystic:'Mystic',eldyne:'Eldyne',composed:'Composed',depressed:'Depressed',innocence:'Innocent',madness:'Mad',vivacious:'Vivacious',resonance:'Resonance',dreamland:'Dreamland',dps:'DPS',tank:'Tank',support:'Support',healing:'Healing',front:'Front row',middle:'Middle row',back:'Back row','all-rows':'All rows'};
 const ICON=new Set(['elves','dragons','phantoms','witches','elementals','werebeasts','sprites','mystic','composed','depressed','innocence','madness','vivacious','resonance','dps','tank','support','front','middle','back','all-rows']);
 const tag=k=>ICON.has(k)?`<img src="t/${k}.webp" alt="${TL[k]}" title="${TL[k]}">`:`<span class="tt">${TL[k]||esc(k)}</span>`;
 const tags=a=>a?`<div class="tags">${[...a[1],...a[0],...a[2],a[3]].map(tag).join('')}</div>`:'';
-const card=c=>`<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp" alt="" loading="lazy">`:''}<div><h2>${esc(c[0])}<small>${esc(c[5]||'')}</small></h2>${tags(c[6])}</div></header>${row('love',c[1],chip)}${row('like',c[2],chip)}${row('hate',c[3],chip)}</article>`;
+let srt='r';try{if(localStorage.getItem('tc-s')==='p')srt='p'}catch(e){}
+const pv=([i,k])=>GR[i]==null?-1:(PT[k][GR[i]]??-1);
+const flat=c=>{const it=[...c[1].map(i=>[i,'love']),...c[2].map(i=>[i,'like']),...c[3].map(i=>[i,'hate'])].sort((a,b)=>(pv(b)-pv(a))||((GR[b[0]]??0)-(GR[a[0]]??0)));return `<div class="r pts"><b>Most points</b>${it.length?`<div class="fs">${it.map(([i,k])=>chip(i,k,1)).join('')}</div>`:'<span class="none">None</span>'}</div>`};
+const card=c=>`<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp" alt="" loading="lazy">`:''}<div><h2>${esc(c[0])}<small>${esc(c[5]||'')}</small></h2>${tags(c[6])}</div></header>${srt==='p'?flat(c):`${row('love',c[1],chip)}${row('like',c[2],chip)}${row('hate',c[3],chip)}`}</article>`;
 const fcard=i=>`<article class="c"><header><img src="i/${i}.webp" alt="" loading="lazy" style="background:none"><h2>${esc(F[i][0])}<small>${esc(F[i][1])}${GR[i]!=null?' · '+GN[GR[i]]:''}</small></h2></header>${row('love',R[i][0].filter(ci=>okA(C[ci][6])),pchip,1,i)}${row('like',R[i][1].filter(ci=>okA(C[ci][6])),pchip,1,i)}${row('hate',R[i][2].filter(ci=>okA(C[ci][6])),pchip,1,i)}</article>`;
 const FG=[['Race',0,['elves','dragons','phantoms','witches','elementals','werebeasts','sprites','mystic']],['Personality',1,['composed','depressed','innocence','madness','vivacious','resonance']],['Role',2,['dps','tank','support']],['Row',3,['front','middle','back','all-rows']]];
 const sel=FG.map(()=>new Set());
@@ -212,7 +223,12 @@ const setT=o=>{tog.setAttribute('aria-expanded',String(o));low.hidden=!o};
 tog.addEventListener('click',()=>setT(tog.getAttribute('aria-expanded')!=='true'));
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]/g,'');
 const fOrder=()=>F.map((f,i)=>i).sort((a,b)=>F[a][0].localeCompare(F[b][0]));
+const srtEl=document.getElementById('srt'),sbtn=[...srtEl.querySelectorAll('button')];
+const setS=v=>{srt=v;sbtn.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===v)));try{localStorage.setItem('tc-s',v)}catch(e){}};
+sbtn.forEach(b=>b.addEventListener('click',()=>{setS(b.dataset.s);draw()}));
+setS(srt);
 function draw(){
+  srtEl.hidden=mode!=='c';
   const t=norm(q.value);
   if(mode==='c'){
     const hit=C.filter(c=>(!t||norm(c[0]).includes(t)||norm(c[5]||'').includes(t))&&okA(c[6]));
