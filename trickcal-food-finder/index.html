@@ -42,6 +42,13 @@ header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 #clear{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#3a2a3f;color:var(--white);cursor:pointer}
 #clear:focus-visible{outline:3px solid var(--white);outline-offset:2px}
 #count{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-weight:700;font-size:14px;color:#8a7690;pointer-events:none;white-space:nowrap}
+.flt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;align-items:center}
+.fg{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.fg>span{font-size:12px;font-weight:700;opacity:.85;margin-right:2px}
+.fg button{width:38px;height:38px;padding:0;border:0;border-radius:999px;background:rgba(0,0,0,.14);cursor:pointer;display:grid;place-items:center}
+.fg button img{width:28px;height:28px;object-fit:contain}
+.fg button[aria-pressed=true]{background:var(--white);box-shadow:0 0 0 2px #3a2a3f}
+.fg button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+#freset{font:inherit;font-size:13px;font-weight:700;min-height:38px;padding:0 14px;border:0;border-radius:999px;background:#3a2a3f;color:var(--white);cursor:pointer;display:none}
 .src{margin:16px 0 0;font-size:13px;line-height:1.45;background:rgba(255,255,255,.09);border-radius:14px;padding:10px 14px}.src p{margin:4px 0}.src a{color:var(--white);font-weight:700}
 .key{display:flex;gap:8px;flex-wrap:wrap}
 .key button{font:inherit;font-weight:700;font-size:15px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
@@ -76,6 +83,7 @@ header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 <button type="button" class="hate" data-k="hate" aria-pressed="true"><img src="s/hate.webp" alt="">Disliked</button>
 </div>
 </div>
+<div class="flt" id="flt" aria-label="Filter apostles"></div>
 <div class="src">
 <p><b>Sources:</b> food preferences, food icons, character portraits and personality/race/role/row icons from <a href="https://lootandwaifus.com/trickcal-chibi-go-favorite-foods/">Trickcal favorite foods &amp; Fab Lab resources</a> and <a href="https://lootandwaifus.com/trickcal-chibi-go-characters/">Trickcal: Chibi Go! characters</a> on Loot &amp; Waifus, by Sefhi (collected December 2026). Korean apostle names, food rarities and affection points from <a href="https://namu.wiki/w/%ED%8A%B8%EB%A6%AD%EC%BB%AC%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C/%EC%BA%90%EB%A6%AD%ED%84%B0">트릭컬 리바이브/캐릭터</a> and <a href="https://namu.wiki/w/%ED%8A%B8%EB%A6%AD%EC%BB%AC%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C/%EC%BD%98%ED%85%90%EC%B8%A0">트릭컬 리바이브/콘텐츠</a> on Namu Wiki (Korean server). Page source on <a href="https://github.com/n3tn0de/slop/tree/main/trickcal-food-finder">GitHub</a>.</p>
 <p><b>Disclaimer:</b> unofficial fan reference, not affiliated with EPIDGames or Bilibili. Trickcal: Chibi Go (Trickcal RE:VIVE) and all its characters, names and artwork are © EPIDGames. English food names are unofficial translations of the Korean in-game names and may differ from the global server.</p>
@@ -151,13 +159,20 @@ const ICON=new Set(['elves','dragons','phantoms','witches','elementals','werebea
 const tag=k=>ICON.has(k)?`<img src="t/${k}.webp" alt="${TL[k]}" title="${TL[k]}">`:`<span class="tt">${TL[k]||esc(k)}</span>`;
 const tags=a=>a?`<div class="tags">${[...a[1],...a[0],...a[2],a[3]].map(tag).join('')}</div>`:'';
 const card=c=>`<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp" alt="" loading="lazy">`:''}<div><h2>${esc(c[0])}<small>${esc(c[5]||'')}</small></h2>${tags(c[6])}</div></header>${row('love',c[1],chip)}${row('like',c[2],chip)}${row('hate',c[3],chip)}</article>`;
-const fcard=i=>`<article class="c"><header><img src="i/${i}.webp" alt="" loading="lazy" style="background:none"><h2>${esc(F[i][0])}<small>${esc(F[i][1])}${GR[i]!=null?' · '+GN[GR[i]]:''}</small></h2></header>${row('love',R[i][0],pchip,1,i)}${row('like',R[i][1],pchip,1,i)}${row('hate',R[i][2],pchip,1,i)}</article>`;
+const fcard=i=>`<article class="c"><header><img src="i/${i}.webp" alt="" loading="lazy" style="background:none"><h2>${esc(F[i][0])}<small>${esc(F[i][1])}${GR[i]!=null?' · '+GN[GR[i]]:''}</small></h2></header>${row('love',R[i][0].filter(ci=>okA(C[ci][6])),pchip,1,i)}${row('like',R[i][1].filter(ci=>okA(C[ci][6])),pchip,1,i)}${row('hate',R[i][2].filter(ci=>okA(C[ci][6])),pchip,1,i)}</article>`;
+const FG=[['Personality',1,['composed','depressed','innocence','madness','vivacious','resonance']],['Race',0,['elves','dragons','phantoms','witches','elementals','werebeasts','sprites','mystic']],['Role',2,['dps','tank','support']],['Row',3,['front','middle','back','all-rows']]];
+const sel=FG.map(()=>new Set());
+const fl=document.getElementById('flt');
+fl.innerHTML=FG.map(([lab,,ks],gi)=>`<div class="fg" role="group" aria-label="${lab}"><span>${lab}</span>${ks.map(k=>`<button type="button" data-g="${gi}" data-k="${k}" aria-pressed="false" title="${TL[k]}" aria-label="${TL[k]}"><img src="t/${k}.webp" alt=""></button>`).join('')}</div>`).join('')+'<button type="button" id="freset">Reset filters</button>';
+const fr=document.getElementById('freset');
+const okA=a=>{if(!a)return !sel.some(x=>x.size);return FG.every(([,idx],gi)=>{const S=sel[gi];if(!S.size)return true;const v=a[idx];return (Array.isArray(v)?v:[v]).some(x=>S.has(x))})};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===fr){sel.forEach(x=>x.clear());fl.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'))}else{const S=sel[+b.dataset.g],k=b.dataset.k;S.has(k)?S.delete(k):S.add(k);b.setAttribute('aria-pressed',String(S.has(k)))}fr.style.display=sel.some(x=>x.size)?'inline-block':'none';draw()});
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]/g,'');
 const fOrder=()=>F.map((f,i)=>i).sort((a,b)=>F[a][0].localeCompare(F[b][0]));
 function draw(){
   const t=norm(q.value);
   if(mode==='c'){
-    const hit=t?C.filter(c=>norm(c[0]).includes(t)||norm(c[5]||'').includes(t)):C;
+    const hit=C.filter(c=>(!t||norm(c[0]).includes(t)||norm(c[5]||'').includes(t))&&okA(c[6]));
     list.innerHTML=hit.map(card).join('');
     empty.style.display=hit.length?'none':'block';
     count.textContent=`${hit.length} of ${C.length}`;
