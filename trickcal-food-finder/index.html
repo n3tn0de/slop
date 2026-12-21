@@ -247,7 +247,7 @@ const mbtn=[...document.querySelectorAll('.mode button')];
 function setMode(m){mode=m;for(const b of mbtn)b.setAttribute('aria-pressed',String(b.dataset.m===m));q.placeholder=m==='c'?'Search apostle, e.g. Kommy or 코미':'Search food, e.g. Lemon Tea or 레몬차';q.setAttribute('aria-label',m==='c'?'Search by apostle name':'Search by food name');}
 for(const b of mbtn)b.addEventListener('click',()=>{setMode(b.dataset.m);q.value='';draw();q.focus()});
 q.addEventListener('input',draw);
-const keys=[...document.querySelectorAll('.key button')];
+const keys=[...document.querySelectorAll('.key:not(.srt) button')];
 const applyKeys=()=>{for(const b of keys){list.classList.toggle('no-'+b.dataset.k,b.getAttribute('aria-pressed')==='false')}frs();try{localStorage.setItem('tc-k',JSON.stringify(keys.map(b=>b.getAttribute('aria-pressed'))))}catch(e){}};
 for(const b of keys)b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');applyKeys()});
 try{const k=JSON.parse(localStorage.getItem('tc-k')||'null');if(Array.isArray(k))k.forEach((v,i)=>keys[i]&&keys[i].setAttribute('aria-pressed',v==='false'?'false':'true'))}catch(e){}
