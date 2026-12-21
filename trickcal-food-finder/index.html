@@ -125,12 +125,12 @@ const S={love:['Loved','Loved by'],like:['Liked','Liked by'],hate:['Disliked','D
 let mode='c',R=[],GR=[];
 const GN=['Common','Uncommon','Rare','Legendary','Ultimate'];
 const PT={love:[null,46,64,82,100],like:[25,40,55,70,85],hate:[15,20,25,30,35]};
-const pt=(k,i)=>{const v=PT[k][GR[i]];return v==null?'':`<span class="pt">+${v}</span>`};
-const chip=(i,k)=>`<span class="f"><img src="i/${i}.webp" alt="" loading="lazy"><span>${esc(F[i][0])}<small>${esc(F[i][1])} · ${GN[GR[i]]}</small></span>${pt(k,i)}</span>`;
+const pt=(k,i)=>{const v=GR[i]==null?null:PT[k][GR[i]];return v==null?'':`<span class="pt">+${v}</span>`};
+const chip=(i,k)=>`<span class="f"><img src="i/${i}.webp" alt="" loading="lazy"><span>${esc(F[i][0])}<small>${esc(F[i][1])}${GR[i]!=null?' · '+GN[GR[i]]:''}</small></span>${pt(k,i)}</span>`;
 const pchip=i=>`<span class="f p">${C[i][4]!=null?`<img src="p/${C[i][4]}.webp" alt="">`:''}${esc(C[i][0])}</span>`;
 const row=(cls,ids,fn,by,fi)=>`<div class="r ${cls}"><b><img src="s/${cls}.webp" alt="">${S[cls][by?1:0]}${by?pt(cls,fi):''}</b>${ids.length?`<div class="fs">${(by?ids:[...ids].sort((x,y)=>(GR[y]??0)-(GR[x]??0))).map(x=>fn(x,cls)).join('')}</div>`:'<span class="none">None</span>'}</div>`;
 const card=c=>`<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp" alt="" loading="lazy">`:''}<h2>${esc(c[0])}</h2></header>${row('love',c[1],chip)}${row('like',c[2],chip)}${row('hate',c[3],chip)}</article>`;
-const fcard=i=>`<article class="c"><header><img src="i/${i}.webp" alt="" loading="lazy" style="background:none"><h2>${esc(F[i][0])}<small>${esc(F[i][1])} · ${GN[GR[i]]}</small></h2></header>${row('love',R[i][0],pchip,1,i)}${row('like',R[i][1],pchip,1,i)}${row('hate',R[i][2],pchip,1,i)}</article>`;
+const fcard=i=>`<article class="c"><header><img src="i/${i}.webp" alt="" loading="lazy" style="background:none"><h2>${esc(F[i][0])}<small>${esc(F[i][1])}${GR[i]!=null?' · '+GN[GR[i]]:''}</small></h2></header>${row('love',R[i][0],pchip,1,i)}${row('like',R[i][1],pchip,1,i)}${row('hate',R[i][2],pchip,1,i)}</article>`;
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]/g,'');
 const fOrder=()=>F.map((f,i)=>i).sort((a,b)=>F[a][0].localeCompare(F[b][0]));
 function draw(){
@@ -160,7 +160,7 @@ applyKeys();
 document.getElementById('clear').addEventListener('click',()=>{q.value='';draw();q.focus()});
 addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(c=>({Character:c[0],Loved:c[1].map(i=>F[i][0]).join('; '),Liked:c[2].map(i=>F[i][0]).join('; '),Disliked:c[3].map(i=>F[i][0]).join('; ')}))));
 try{setMode(localStorage.getItem('tc-m')==='f'?'f':'c');q.value=localStorage.getItem('tc-q')||''}catch(e){}
-fetch('data.json').then(r=>r.json()).then(d=>{F=d.f;C=d.c;GR=d.g||[];R=F.map(()=>[[],[],[]]);C.forEach((c,ci)=>[1,2,3].forEach(k=>c[k].forEach(fi=>R[fi][k-1].push(ci))));draw()}).catch(()=>{list.textContent='Could not load the food data.'});
+fetch('data.json?v=3').then(r=>r.json()).then(d=>{F=d.f;C=d.c;GR=d.g||[];R=F.map(()=>[[],[],[]]);C.forEach((c,ci)=>[1,2,3].forEach(k=>c[k].forEach(fi=>R[fi][k-1].push(ci))));draw()}).catch(()=>{list.textContent='Could not load the food data.'});
 }
 </script>
 </body>
