@@ -174,6 +174,7 @@ main{padding:20px 16px 48px}
 .c h2{font-size:24px}
 .r{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;border-top:1px dashed var(--line)}
 .r b{font-size:13px;color:var(--soft);display:flex;flex-direction:column;align-items:flex-start;gap:2px}.r b img{width:30px;height:auto}
+.r b.pv{font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;padding-top:6px}
 .r{grid-template-columns:80px minmax(0,1fr)}
 .f.p img{border-radius:10px}
 .c header small{display:block;color:var(--soft);font-size:14px;font-weight:400;font-family:Nunito,system-ui,sans-serif;margin-top:2px}
@@ -276,7 +277,7 @@ let mode='c',R=[],GR=[];
 const GN=['Common','Uncommon','Rare','Legendary','Ultimate'];
 const PT={love:[null,46,64,82,100],like:[25,40,55,70,85],hate:[15,20,25,30,35]};
 const pt=(k,i)=>{const v=GR[i]==null?null:PT[k][GR[i]];return v==null?'':`<span class="pt">+${v}</span>`};
-const chip=(i,k,fl)=>`<span class="f${fl?' '+k:''}"><img src="i/${i}.webp?v=2" alt="" loading="lazy"><span>${esc(F[i][0])}<small>${esc(F[i][1])}${GR[i]!=null?' · '+GN[GR[i]]:''}</small></span>${fl?`<img class="st" src="s/${k}.webp" alt="${S[k][0]}" title="${S[k][0]}">`:''}${pt(k,i)}</span>`;
+const chip=(i,k,fl,np)=>`<span class="f${fl?' '+k:''}"><img src="i/${i}.webp?v=2" alt="" loading="lazy"><span>${esc(F[i][0])}<small>${esc(F[i][1])}${GR[i]!=null?' · '+GN[GR[i]]:''}</small></span>${fl?`<img class="st" src="s/${k}.webp" alt="${S[k][0]}" title="${S[k][0]}">`:''}${np?'':pt(k,i)}</span>`;
 const pchip=i=>`<span class="f p">${C[i][4]!=null?`<img src="p/${C[i][4]}.webp?v=2" alt="">`:''}${esc(C[i][0])}</span>`;
 const row=(cls,ids,fn,by,fi)=>`<div class="r ${cls}"><b><img src="s/${cls}.webp" alt="">${S[cls][by?1:0]}${by?pt(cls,fi):''}</b>${ids.length?`<div class="fs">${(by?ids:[...ids].sort((x,y)=>(GR[y]??0)-(GR[x]??0))).map(x=>fn(x,cls)).join('')}</div>`:'<span class="none">None</span>'}</div>`;
 const TL={elves:'Elf (엘프)',dragons:'Dragon (용족)',phantoms:'Phantom (유령)',witches:'Witch (마녀)',elementals:'Elemental (정령)',werebeasts:'Werebeast (수인)',sprites:'Sprite (요정)',mystic:'Mystic (미스틱)',eldyne:'Eldyne (엘다인)',composed:'Composed (냉정)',depressed:'Depressed (우울)',innocence:'Innocent (순수)',madness:'Mad (광기)',vivacious:'Vivacious (활발)',resonance:'Resonance (공명)',dreamland:'Dreamland',dps:'DPS (딜러)',tank:'Tank (탱커)',support:'Support (서포터)',healing:'Healing',front:'Front row (전열)',middle:'Middle row (중열)',back:'Back row (후열)','all-rows':'All rows'};
@@ -285,7 +286,7 @@ const tag=k=>ICON.has(k)?`<img src="t/${k}.webp" alt="${TL[k]}" title="${TL[k]}"
 const tags=a=>{if(!a)return '';const t=[...a[1],...a[0],...a[2],a[3]];return `<div class="tags">${[...t.filter(k=>ICON.has(k)),...t.filter(k=>!ICON.has(k))].map(tag).join('')}</div>`};
 let srt='r';try{if(localStorage.getItem('tc-s')==='p')srt='p'}catch(e){}
 const pv=([i,k])=>GR[i]==null?-1:(PT[k][GR[i]]??-1);
-const flat=c=>{const it=[...c[1].map(i=>[i,'love']),...c[2].map(i=>[i,'like']),...c[3].map(i=>[i,'hate'])].sort((a,b)=>(pv(b)-pv(a))||((GR[b[0]]??0)-(GR[a[0]]??0)));return `<div class="r pts"><b>Most points</b>${it.length?`<div class="fs">${it.map(([i,k])=>chip(i,k,1)).join('')}</div>`:'<span class="none">None</span>'}</div>`};
+const flat=c=>{const it=[...c[1].map(i=>[i,'love']),...c[2].map(i=>[i,'like']),...c[3].map(i=>[i,'hate'])].sort((a,b)=>(pv(b)-pv(a))||((GR[b[0]]??0)-(GR[a[0]]??0)));if(!it.length)return '<div class="r byp"><b>Points</b><span class="none">None</span></div>';const g=[];for(const x of it){const v=pv(x);if(!g.length||g[g.length-1][0]!==v)g.push([v,[]]);g[g.length-1][1].push(x)}return g.map(([v,xs])=>`<div class="r byp"><b class="pv">${v<0?'–':'+'+v}</b><div class="fs">${xs.map(([i,k])=>chip(i,k,1,1)).join('')}</div></div>`).join('')};
 const card=c=>`<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp?v=2" alt="" loading="lazy">`:''}<div><h2>${esc(c[0])}<small>${esc(c[5]||'')}</small></h2>${tags(c[6])}</div></header>${srt==='p'?flat(c):`${row('love',c[1],chip)}${row('like',c[2],chip)}${row('hate',c[3],chip)}`}</article>`;
 const fcard=i=>`<article class="c"><header><img src="i/${i}.webp?v=2" alt="" loading="lazy" style="background:none"><h2>${esc(F[i][0])}<small>${esc(F[i][1])}${GR[i]!=null?' · '+GN[GR[i]]:''}</small></h2></header>${row('love',R[i][0].filter(ci=>okA(C[ci][6])),pchip,1,i)}${row('like',R[i][1].filter(ci=>okA(C[ci][6])),pchip,1,i)}${row('hate',R[i][2].filter(ci=>okA(C[ci][6])),pchip,1,i)}</article>`;
 const FG=[['Race',0,['elves','dragons','phantoms','witches','elementals','werebeasts','sprites','mystic']],['Personality',1,['composed','depressed','innocence','madness','vivacious','resonance']],['Role',2,['dps','tank','support']],['Row',3,['front','middle','back','all-rows']]];
