@@ -33,7 +33,7 @@ header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 #q:focus-visible{box-shadow:0 0 0 3px #3a2a3f}
 #clear{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#3a2a3f;color:#fff;cursor:pointer}
 #clear:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#count{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-weight:700;font-size:14px;color:#8a7690;pointer-events:none}
+#count{position:absolute;right:4px;top:4px;bottom:4px;display:flex;align-items:center;padding:0 14px 0 32px;border-radius:0 999px 999px 0;background:linear-gradient(to right,rgba(255,255,255,0),#fff 28px);font-weight:700;font-size:14px;color:#8a7690;pointer-events:none}
 .src{margin:16px 0 0;font-size:14px;line-height:1.45;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 14px}.src p{margin:4px 0}.src a{color:#fff;font-weight:700}
 .key{display:flex;gap:8px;flex-wrap:wrap}
 .key button{font:inherit;font-weight:700;font-size:15px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
@@ -64,10 +64,20 @@ header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 </div>
 </div>
 <div class="src">
-<p><b>Sources:</b> food preferences, food icons and character portraits from <a href="https://lootandwaifus.com/trickcal-chibi-go-favorite-foods/">Trickcal favorite foods &amp; Fab Lab resources</a> on Loot &amp; Waifus, by Sefhi (collected December 2026). Page source on <a href="https://github.com/n3tn0de/slop/tree/main/trickcal-food-finder">GitHub</a>.</p>
+<p><b>Sources:</b> food preferences, food icons and character portraits from <a href="https://lootandwaifus.com/trickcal-chibi-go-favorite-foods/">Trickcal favorite foods &amp; Fab Lab resources</a> on Loot &amp; Waifus, by Sefhi (collected December 2026). Food rarities and affection points from <a href="https://namu.wiki/w/%ED%8A%B8%EB%A6%AD%EC%BB%AC%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C/%EC%BD%98%ED%85%90%EC%B8%A0">트릭컬 리바이브/콘텐츠</a> on Namu Wiki (Korean server). Page source on <a href="https://github.com/n3tn0de/slop/tree/main/trickcal-food-finder">GitHub</a>.</p>
 <p><b>Disclaimer:</b> unofficial fan reference, not affiliated with EPIDGames or Bilibili. Trickcal: Chibi Go (Trickcal RE:VIVE) and all its characters, names and artwork are © EPIDGames. English food names are unofficial translations of the Korean in-game names and may differ from the global server.</p>
 </div>
-
+<details class="pts"><summary>Affection points per food</summary>
+<div class="scroll"><table>
+<thead><tr><th>Preference</th><th>Common</th><th>Uncommon</th><th>Rare</th><th>Legendary</th><th>Ultimate</th></tr></thead>
+<tbody>
+<tr><td>Loved</td><td>–</td><td>46</td><td>64</td><td>82</td><td>100</td></tr>
+<tr><td>Liked</td><td>25</td><td>40</td><td>55</td><td>70</td><td>85</td></tr>
+<tr><td>Neutral</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td></tr>
+<tr><td>Disliked</td><td>15</td><td>20</td><td>25</td><td>30</td><td>35</td></tr>
+</tbody></table></div>
+<p>Rarity names are translations of the Korean tiers 일반, 고급, 희귀, 전설 and 개쩜. Numbers come from the Korean server (Namu Wiki) and may differ on the global server.</p>
+</details>
 </div></header>
 <style>
 main{padding:20px 16px 48px}
@@ -87,6 +97,15 @@ main{padding:20px 16px 48px}
 .f small{display:block;color:var(--soft);font-size:13px}
 .love .f{background:var(--love)}.like .f{background:var(--like)}.hate .f{background:var(--hate)}
 .none{color:var(--soft);font-size:14px;padding-top:8px}
+.pt{margin-left:auto;padding-left:8px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;opacity:.9}
+.r b .pt{margin:0;padding:0;color:var(--ink)}
+.gr{font-size:13px;color:var(--soft);font-weight:400}
+details.pts{margin-top:10px;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 14px;font-size:14px}
+details.pts summary{cursor:pointer;font-weight:700}
+details.pts table{border-collapse:collapse;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+details.pts th,details.pts td{padding:4px 10px;text-align:right;border-bottom:1px solid rgba(255,255,255,.3)}
+details.pts th:first-child,details.pts td:first-child{text-align:left}
+details.pts p{margin:4px 0}
 #list.no-love .love,#list.no-like .like,#list.no-hate .hate{display:none}
 #empty{display:none;text-align:center;color:var(--soft);padding:40px 0;font-size:17px}
 footer{color:var(--soft);font-size:13px;padding:0 16px 32px}
@@ -103,12 +122,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const list=document.getElementById('list'),q=document.getElementById('q'),count=document.getElementById('count'),empty=document.getElementById('empty');
 let F=[],C=[];
 const S={love:['Loved','Loved by'],like:['Liked','Liked by'],hate:['Disliked','Disliked by']};
-let mode='c',R=[];
-const chip=i=>`<span class="f"><img src="i/${i}.webp" alt="" loading="lazy">${esc(F[i][0])}<small>${esc(F[i][1])}</small></span>`;
+let mode='c',R=[],GR=[];
+const GN=['Common','Uncommon','Rare','Legendary','Ultimate'];
+const PT={love:[null,46,64,82,100],like:[25,40,55,70,85],hate:[15,20,25,30,35]};
+const pt=(k,i)=>{const v=PT[k][GR[i]];return v==null?'':`<span class="pt">+${v}</span>`};
+const chip=(i,k)=>`<span class="f"><img src="i/${i}.webp" alt="" loading="lazy"><span>${esc(F[i][0])}<small>${esc(F[i][1])} · ${GN[GR[i]]}</small></span>${pt(k,i)}</span>`;
 const pchip=i=>`<span class="f p">${C[i][4]!=null?`<img src="p/${C[i][4]}.webp" alt="">`:''}${esc(C[i][0])}</span>`;
-const row=(cls,ids,fn,by)=>`<div class="r ${cls}"><b><img src="s/${cls}.webp" alt="">${S[cls][by?1:0]}</b>${ids.length?`<div class="fs">${ids.map(fn).join('')}</div>`:'<span class="none">None</span>'}</div>`;
+const row=(cls,ids,fn,by,fi)=>`<div class="r ${cls}"><b><img src="s/${cls}.webp" alt="">${S[cls][by?1:0]}${by?pt(cls,fi):''}</b>${ids.length?`<div class="fs">${(by?ids:[...ids].sort((x,y)=>(GR[y]??0)-(GR[x]??0))).map(x=>fn(x,cls)).join('')}</div>`:'<span class="none">None</span>'}</div>`;
 const card=c=>`<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp" alt="" loading="lazy">`:''}<h2>${esc(c[0])}</h2></header>${row('love',c[1],chip)}${row('like',c[2],chip)}${row('hate',c[3],chip)}</article>`;
-const fcard=i=>`<article class="c"><header><img src="i/${i}.webp" alt="" loading="lazy" style="background:none"><h2>${esc(F[i][0])}<small>${esc(F[i][1])}</small></h2></header>${row('love',R[i][0],pchip,1)}${row('like',R[i][1],pchip,1)}${row('hate',R[i][2],pchip,1)}</article>`;
+const fcard=i=>`<article class="c"><header><img src="i/${i}.webp" alt="" loading="lazy" style="background:none"><h2>${esc(F[i][0])}<small>${esc(F[i][1])} · ${GN[GR[i]]}</small></h2></header>${row('love',R[i][0],pchip,1,i)}${row('like',R[i][1],pchip,1,i)}${row('hate',R[i][2],pchip,1,i)}</article>`;
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]/g,'');
 const fOrder=()=>F.map((f,i)=>i).sort((a,b)=>F[a][0].localeCompare(F[b][0]));
 function draw(){
@@ -138,7 +160,7 @@ applyKeys();
 document.getElementById('clear').addEventListener('click',()=>{q.value='';draw();q.focus()});
 addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(c=>({Character:c[0],Loved:c[1].map(i=>F[i][0]).join('; '),Liked:c[2].map(i=>F[i][0]).join('; '),Disliked:c[3].map(i=>F[i][0]).join('; ')}))));
 try{setMode(localStorage.getItem('tc-m')==='f'?'f':'c');q.value=localStorage.getItem('tc-q')||''}catch(e){}
-fetch('data.json').then(r=>r.json()).then(d=>{F=d.f;C=d.c;R=F.map(()=>[[],[],[]]);C.forEach((c,ci)=>[1,2,3].forEach(k=>c[k].forEach(fi=>R[fi][k-1].push(ci))));draw()}).catch(()=>{list.textContent='Could not load the food data.'});
+fetch('data.json').then(r=>r.json()).then(d=>{F=d.f;C=d.c;GR=d.g||[];R=F.map(()=>[[],[],[]]);C.forEach((c,ci)=>[1,2,3].forEach(k=>c[k].forEach(fi=>R[fi][k-1].push(ci))));draw()}).catch(()=>{list.textContent='Could not load the food data.'});
 }
 </script>
 </body>
