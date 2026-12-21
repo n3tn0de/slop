@@ -33,12 +33,13 @@ header{background:var(--pink);color:var(--white);padding:28px 16px 22px}
 header h1{font-size:clamp(32px,6vw,48px)}
 header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.qw{flex:1 1 220px;position:relative;display:flex}
-#q{flex:1;padding-right:96px!important;font:inherit;font-size:17px;padding:12px 16px;min-height:48px;border:0;border-radius:999px;background:#fff;color:#3a2a3f;outline:none}
-#q:focus-visible{box-shadow:0 0 0 3px #3a2a3f}
+.qw{flex:1 1 220px;position:relative;display:flex;background:#fbf7f9;border-radius:999px}
+.qw:focus-within{box-shadow:0 0 0 3px #3a2a3f}
+#q{flex:1;font:inherit;font-size:17px;padding:12px 108px 12px 16px;min-height:48px;border:0;border-radius:999px;background:transparent;color:#3a2a3f;outline:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 140px),transparent calc(100% - 108px));mask-image:linear-gradient(to right,#000 calc(100% - 140px),transparent calc(100% - 108px))}
+
 #clear{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#3a2a3f;color:var(--white);cursor:pointer}
 #clear:focus-visible{outline:3px solid var(--white);outline-offset:2px}
-#count{position:absolute;right:4px;top:4px;bottom:4px;display:flex;align-items:center;padding:0 14px 0 32px;border-radius:0 999px 999px 0;background:linear-gradient(to right,rgba(255,255,255,0),#fff 28px);font-weight:700;font-size:14px;color:#8a7690;pointer-events:none}
+#count{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-weight:700;font-size:14px;color:#8a7690;pointer-events:none;white-space:nowrap}
 .src{margin:16px 0 0;font-size:13px;line-height:1.45;background:rgba(255,255,255,.09);border-radius:14px;padding:10px 14px}.src p{margin:4px 0}.src a{color:var(--white);font-weight:700}
 .key{display:flex;gap:8px;flex-wrap:wrap}
 .key button{font:inherit;font-weight:700;font-size:15px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
