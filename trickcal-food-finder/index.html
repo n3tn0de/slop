@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trickcal Banquet Hall food finder: every apostle's favorite food</title>
 <meta name="description" content="Loved, liked and disliked Banquet Hall food for 137 Trickcal apostles and 79 foods, with affection points, rarity and Korean names.">
 <meta property="og:type" content="website">
@@ -18,7 +18,13 @@
 <meta name="twitter:title" content="Trickcal Banquet Hall food finder">
 <meta name="twitter:description" content="Loved, liked and disliked Banquet Hall food for 137 Trickcal apostles and 79 foods, with affection points, rarity and Korean names.">
 <meta name="twitter:image" content="https://slop.n3tn0.de/trickcal-food-finder/og.jpg">
-<meta name="theme-color" content="#ff86b0">
+<meta name="theme-color" content="#ff6fa5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ff86b5" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Food finder">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="canonical" href="https://slop.n3tn0.de/trickcal-food-finder">
 <meta property="og:locale" content="en_US">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -233,6 +239,10 @@ main{padding:12px 10px 80px}
 .f small{font-size:12px}
 .f .st{width:18px}
 }
+header{padding-top:max(28px,calc(env(safe-area-inset-top) + 12px));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+@media(max-width:600px){header{padding-top:max(16px,calc(env(safe-area-inset-top) + 8px));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}main{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
+@media(display-mode:standalone){html,body{overscroll-behavior-y:none}}
 </style>
 <button type="button" id="top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <main><div class="wrap">
