@@ -51,7 +51,8 @@ header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 #freset{font:inherit;font-size:13px;font-weight:700;min-height:38px;padding:0 14px;border:0;border-radius:999px;background:#3a2a3f;color:var(--white);cursor:pointer;display:none}
 .lower{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;margin-top:12px;align-items:start}
 @media(max-width:900px){.lower{grid-template-columns:minmax(0,1fr)}}
-.lower .flt{margin-top:0}
+.lower .flt{margin-top:10px}
+.key{align-items:center}.kl{font-size:12px;font-weight:700;opacity:.85;width:80px;flex:none}
 .src{margin:0;font-size:12.5px;line-height:1.45;background:rgba(255,255,255,.09);border-radius:14px;padding:10px 14px}.src p{margin:4px 0}.src .disc{font-size:11px;opacity:.9}.src a{color:var(--white);font-weight:700}
 .key{display:flex;gap:8px;flex-wrap:wrap}
 .key button{font:inherit;font-weight:700;font-size:15px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
@@ -80,13 +81,14 @@ header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 </div>
 <label class="qw"><input id="q" type="search" placeholder="Search apostle, e.g. Kommy or 코미" autocomplete="off" aria-label="Search by apostle name"><span id="count" aria-live="polite"></span></label>
 <button id="clear" type="button">Clear</button>
-<div class="key" role="group" aria-label="Show food groups">
+
+</div>
+<div class="lower"><div class="lcol"><div class="key" role="group" aria-label="Show food groups"><span class="kl">Show</span>
 <button type="button" class="love" data-k="love" aria-pressed="true"><img src="s/love.webp" alt="">Loved</button>
 <button type="button" class="like" data-k="like" aria-pressed="true"><img src="s/like.webp" alt="">Liked</button>
 <button type="button" class="hate" data-k="hate" aria-pressed="true"><img src="s/hate.webp" alt="">Disliked</button>
 </div>
-</div>
-<div class="lower"><div class="flt" id="flt" aria-label="Filter apostles"></div>
+<div class="flt" id="flt" aria-label="Filter apostles"></div></div>
 <div class="side"><div class="src">
 <p><b>Sources:</b> food preferences, food icons, character portraits and personality/race/role/row icons from <a href="https://lootandwaifus.com/trickcal-chibi-go-favorite-foods/">Trickcal favorite foods &amp; Fab Lab resources</a> and <a href="https://lootandwaifus.com/trickcal-chibi-go-characters/">Trickcal: Chibi Go! characters</a> on Loot &amp; Waifus, by Sefhi (collected December 2026). Korean apostle names, food rarities and affection points from <a href="https://namu.wiki/w/%ED%8A%B8%EB%A6%AD%EC%BB%AC%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C/%EC%BA%90%EB%A6%AD%ED%84%B0">트릭컬 리바이브/캐릭터</a> and <a href="https://namu.wiki/w/%ED%8A%B8%EB%A6%AD%EC%BB%AC%20%EB%A6%AC%EB%B0%94%EC%9D%B4%EB%B8%8C/%EC%BD%98%ED%85%90%EC%B8%A0">트릭컬 리바이브/콘텐츠</a> on Namu Wiki (Korean server). Page source on <a href="https://github.com/n3tn0de/slop/tree/main/trickcal-food-finder">GitHub</a>.</p>
 <p class="disc"><b>Disclaimer:</b> unofficial fan reference, not affiliated with EPIDGames or Bilibili. Trickcal: Chibi Go (Trickcal RE:VIVE) and all its characters, names and artwork are © EPIDGames. English food names are unofficial translations of the Korean in-game names and may differ from the global server.</p>
