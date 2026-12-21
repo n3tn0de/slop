@@ -252,6 +252,12 @@ main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 @media(max-width:600px){header{padding-top:max(16px,calc(env(safe-area-inset-top) + 8px));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}main{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
 @media(display-mode:standalone){html,body{overscroll-behavior-y:none}}
 body>header:has(.lower:not([hidden])){padding-bottom:8px}
+.qw{background:light-dark(#fbf7f9,#3b2233)}
+#q{color:light-dark(#3a2a3f,#f4ebf6)}
+#q::placeholder{color:light-dark(#8a7690,#c4a5b8);opacity:1}
+#count{color:light-dark(#8a7690,#d2b4c6)}
+#clear{background:light-dark(#3a2a3f,#f4ebf6);color:light-dark(#fbf7f9,#3b2233)}
+.mode button[aria-pressed=true],.seg button[aria-pressed=true],.theme button[aria-pressed=true]{background:light-dark(#fff,#e6d3dd);color:#3a2a3f}
 body>header{position:relative;z-index:2;box-shadow:0 4px 14px -4px rgba(120,20,60,.35),0 1px 3px rgba(120,20,60,.18)}
 </style>
 <button type="button" id="top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
