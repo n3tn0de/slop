@@ -62,6 +62,10 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .key button{padding:0 14px 0 6px}
 .key img{width:34px;height:auto;flex:none}
 .key button[aria-pressed=false]{opacity:.45}.key button[aria-pressed=false] img{filter:grayscale(1)}
+#tog{font:inherit;font-weight:700;font-size:15px;min-height:48px;padding:0 14px 0 18px;border:0;border-radius:999px;background:rgba(0,0,0,.18);color:var(--white);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#tog svg{transition:transform .2s}#tog[aria-expanded=false] svg{transform:rotate(-90deg)}
+#tn{font-style:normal;font-size:12px;min-width:20px;height:20px;line-height:20px;border-radius:999px;background:var(--white);color:#3a2a3f;text-align:center;padding:0 5px;display:none}
+.lower[hidden]{display:none!important}
 .mode{display:flex;background:rgba(0,0,0,.18);border-radius:999px;padding:4px}
 .mode button{font:inherit;font-weight:700;font-size:15px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--white);cursor:pointer}
 .mode button[aria-pressed=true]{background:#fff;color:#3a2a3f}
@@ -82,9 +86,10 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 <button type="button" id="m-f" data-m="f" aria-pressed="false">Foods</button>
 </div>
 <label class="qw"><input id="q" type="search" placeholder="Search apostle, e.g. Kommy or 코미" autocomplete="off" aria-label="Search by apostle name"><span id="count" aria-live="polite"></span><button id="clear" type="button" aria-label="Clear search" title="Clear"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label>
+<button type="button" id="tog" aria-expanded="true" aria-controls="lower"><span>Filters</span><i id="tn"></i><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 </div>
-<div class="lower"><div class="lcol"><div class="key" role="group" aria-label="Show food groups"><span class="kl">Affection</span>
+<div class="lower" id="lower"><div class="lcol"><div class="key" role="group" aria-label="Show food groups"><span class="kl">Affection</span>
 <button type="button" class="love" data-k="love" aria-pressed="true"><img src="s/love.webp" alt="">Loved</button>
 <button type="button" class="like" data-k="like" aria-pressed="true"><img src="s/like.webp" alt="">Liked</button>
 <button type="button" class="hate" data-k="hate" aria-pressed="true"><img src="s/hate.webp" alt="">Disliked</button>
@@ -183,7 +188,11 @@ fl.innerHTML=FG.map(([lab,,ks],gi)=>`<div class="fg" role="group" aria-label="${
 const fr=document.getElementById('freset');
 const okA=a=>{if(!a)return !sel.some(x=>x.size);return FG.every(([,idx],gi)=>{const S=sel[gi];if(!S.size)return true;const v=a[idx];return (Array.isArray(v)?v:[v]).some(x=>S.has(x))})};
 fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===fr){sel.forEach(x=>x.clear());fl.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));keys.forEach(x=>x.setAttribute('aria-pressed','true'));applyKeys()}else{const S=sel[+b.dataset.g],k=b.dataset.k;S.has(k)?S.delete(k):S.add(k);b.setAttribute('aria-pressed',String(S.has(k)))}frs();draw()});
-const frs=()=>{fr.disabled=!sel.some(x=>x.size)&&keys.every(x=>x.getAttribute('aria-pressed')!=='false')};
+const frs=()=>{const n=sel.reduce((a,x)=>a+x.size,0)+keys.filter(x=>x.getAttribute('aria-pressed')==='false').length;fr.disabled=!n;const tn=document.getElementById('tn');tn.textContent=n;tn.style.display=n?'inline-block':'none'};
+const tog=document.getElementById('tog'),low=document.getElementById('lower');
+const setT=o=>{tog.setAttribute('aria-expanded',String(o));low.hidden=!o;try{localStorage.setItem('tc-c',o?'1':'0')}catch(e){}};
+tog.addEventListener('click',()=>setT(tog.getAttribute('aria-expanded')!=='true'));
+try{if(localStorage.getItem('tc-c')==='0')setT(false)}catch(e){}
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]/g,'');
 const fOrder=()=>F.map((f,i)=>i).sort((a,b)=>F[a][0].localeCompare(F[b][0]));
 function draw(){
