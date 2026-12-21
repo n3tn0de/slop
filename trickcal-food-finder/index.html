@@ -137,7 +137,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 
 <div class="flt" id="flt" aria-label="Filter apostles"></div></div>
 <div class="side"><div class="dbox"><p class="disc"><b>Disclaimer:</b> unofficial fan reference, not affiliated with EPIDGames or Bilibili. Trickcal: Chibi Go (Trickcal RE:VIVE) and all its characters, names and artwork are © EPIDGames. English food names are unofficial translations of the Korean in-game names and may differ from the global server.</p></div>
-<details class="src" id="srcd" open>
+<details class="src" id="srcd">
 <summary><b>Sources</b> (collected December 2026)</summary>
 <ul>
 <li>Food preferences, food icons, apostle portraits: <a href="https://lootandwaifus.com/trickcal-chibi-go-favorite-foods/">Trickcal favorite foods &amp; Fab Lab resources</a> on Loot &amp; Waifus, by Sefhi</li>
@@ -255,6 +255,10 @@ main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 @media(max-width:600px){header{padding-top:max(16px,calc(env(safe-area-inset-top) + 8px));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}main{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
 @media(display-mode:standalone){html,body{overscroll-behavior-y:none}}
 body>header:has(.lower:not([hidden])){padding-bottom:8px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;flex-wrap:nowrap}
+.tl{flex-wrap:nowrap;min-width:0}.tl h1{min-width:0;line-height:1.08}
+@media(max-width:760px){.qw{order:-1;flex:1 1 100%}#tog{margin-left:auto}}
+@media(max-width:1000px){.tw>span{display:none}#shl{display:none}#share{width:40px;padding:0;justify-content:center;flex:none}header h1{font-size:clamp(26px,4.6vw,40px)}}
 .sw{position:relative}.sw[hidden]{display:none}
 #sortb{font:inherit;min-height:48px;padding:0 12px 0 14px;border:0;border-radius:999px;background:rgba(0,0,0,.18);color:var(--white);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
 #sortb:hover,#tog:hover{background:rgba(0,0,0,.26)}
@@ -368,7 +372,7 @@ const say=t=>{sl.textContent=t;clearTimeout(sb._t);sb._t=setTimeout(()=>sl.textC
 const copy=async()=>{try{await navigator.clipboard.writeText(url);say('Link copied')}catch(e){const a=document.createElement('textarea');a.value=url;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();say(ok?'Link copied':'Copy failed')}};
 sb.addEventListener('click',async()=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Trickcal Banquet Hall food finder',url});return}catch(e){if(e&&e.name==='AbortError')return}}copy()});}
 
-{const sd=document.getElementById('srcd');if(matchMedia('(max-width:600px)').matches)sd.open=false;
+{const sd=document.getElementById('srcd');
 const tb=document.getElementById('top'),mn=document.querySelector('main');
 const y=()=>Math.max(window.scrollY,mn?mn.scrollTop:0);
 const upd=()=>tb.classList.toggle('on',y()>700);
