@@ -232,7 +232,7 @@ fetch('data.json?v=4').then(r=>r.json()).then(d=>{F=d.f;C=d.c;GR=d.g||[];R=F.map
 }
 
 {const sb=document.getElementById('share'),sl=document.getElementById('shl');
-const url=/(^|\.)n3tn0\.de$/.test(location.hostname)?location.origin+location.pathname:'http://slop.n3tn0.de/trickcal-food-finder/';
+const url=/(^|\.)n3tn0\.de$/.test(location.hostname)?(location.origin+location.pathname).replace(/\/(index\.html)?$/,''):'http://slop.n3tn0.de/trickcal-food-finder';
 const say=t=>{sl.textContent=t;clearTimeout(sb._t);sb._t=setTimeout(()=>sl.textContent='Share',1800)};
 const copy=async()=>{try{await navigator.clipboard.writeText(url);say('Link copied')}catch(e){const a=document.createElement('textarea');a.value=url;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();say(ok?'Link copied':'Copy failed')}};
 sb.addEventListener('click',async()=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Trickcal Banquet Hall food finder',url});return}catch(e){if(e&&e.name==='AbortError')return}}copy()});}
