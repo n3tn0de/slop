@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff6ec,#1d1626);--card:light-dark(#ffffff,#2a2136);--ink:light-dark(#3a2a3f,#f4ebf6);--soft:light-dark(#8a7690,#b9a8be);--pink:light-dark(#ff6fa5,#ff86b5);--love:light-dark(#ffe0ec,#5a2440);--like:light-dark(#e5f4e2,#21412c);--hate:light-dark(#ececf0,#33303c);--line:light-dark(#f1dfd2,#3a2f48)}
+:root{color-scheme:light dark;--white:#f3ecef;--bg:light-dark(#fff6ec,#1d1626);--card:light-dark(#ffffff,#2a2136);--ink:light-dark(#3a2a3f,#f4ebf6);--soft:light-dark(#8a7690,#b9a8be);--pink:light-dark(#ff6fa5,#ff86b5);--love:light-dark(#ffe0ec,#5a2440);--like:light-dark(#e5f4e2,#21412c);--hate:light-dark(#ececf0,#33303c);--line:light-dark(#f1dfd2,#3a2f48)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -23,7 +23,12 @@ h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;mar
 </head>
 <body>
 <style>
-header{background:var(--pink);color:#fff;padding:28px 16px 22px}
+header{background:var(--pink);color:var(--white);padding:28px 16px 22px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.theme{display:flex;background:rgba(0,0,0,.18);border-radius:999px;padding:4px}
+.theme button{font:inherit;font-weight:700;font-size:13px;min-height:36px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--white);cursor:pointer}
+.theme button[aria-pressed=true]{background:var(--white);color:#3a2a3f}
+.theme button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto}
 header h1{font-size:clamp(32px,6vw,48px)}
 header p{margin:8px 0 18px;font-size:16px;opacity:.95}
@@ -31,24 +36,29 @@ header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 .qw{flex:1 1 220px;position:relative;display:flex}
 #q{flex:1;padding-right:96px!important;font:inherit;font-size:17px;padding:12px 16px;min-height:48px;border:0;border-radius:999px;background:#fff;color:#3a2a3f;outline:none}
 #q:focus-visible{box-shadow:0 0 0 3px #3a2a3f}
-#clear{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#3a2a3f;color:#fff;cursor:pointer}
-#clear:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#clear{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#3a2a3f;color:var(--white);cursor:pointer}
+#clear:focus-visible{outline:3px solid var(--white);outline-offset:2px}
 #count{position:absolute;right:4px;top:4px;bottom:4px;display:flex;align-items:center;padding:0 14px 0 32px;border-radius:0 999px 999px 0;background:linear-gradient(to right,rgba(255,255,255,0),#fff 28px);font-weight:700;font-size:14px;color:#8a7690;pointer-events:none}
-.src{margin:16px 0 0;font-size:14px;line-height:1.45;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 14px}.src p{margin:4px 0}.src a{color:#fff;font-weight:700}
+.src{margin:16px 0 0;font-size:13px;line-height:1.45;background:rgba(255,255,255,.09);border-radius:14px;padding:10px 14px}.src p{margin:4px 0}.src a{color:var(--white);font-weight:700}
 .key{display:flex;gap:8px;flex-wrap:wrap}
 .key button{font:inherit;font-weight:700;font-size:15px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .key button{padding:0 14px 0 6px}
 .key img{width:34px;height:auto;flex:none}
 .key button[aria-pressed=false]{opacity:.45}.key button[aria-pressed=false] img{filter:grayscale(1)}
 .mode{display:flex;background:rgba(0,0,0,.18);border-radius:999px;padding:4px}
-.mode button{font:inherit;font-weight:700;font-size:15px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#fff;cursor:pointer}
+.mode button{font:inherit;font-weight:700;font-size:15px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--white);cursor:pointer}
 .mode button[aria-pressed=true]{background:#fff;color:#3a2a3f}
-.mode button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.key button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mode button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+.key button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
 .key .love{background:var(--love);--btn:var(--love)}.key .like{background:var(--like);--btn:var(--like)}.key .hate{background:var(--hate);--btn:var(--hate)}
 </style>
 <header><div class="wrap">
-<h1>Banquet Hall food finder</h1>
+<div class="top"><h1>Banquet Hall food finder</h1>
+<div class="theme" role="group" aria-label="Theme">
+<button type="button" data-t="system" aria-pressed="true">System</button>
+<button type="button" data-t="light" aria-pressed="false">Light</button>
+<button type="button" data-t="dark" aria-pressed="false">Dark</button>
+</div></div>
 <p>Search an apostle to see what to feed them, or switch to foods to see who loves a dish. Loved foods give the biggest affection boost; skip the disliked ones.</p>
 <div class="bar">
 <div class="mode" role="group" aria-label="Search by">
@@ -101,7 +111,8 @@ main{padding:20px 16px 48px}
 .pt{margin-left:auto;padding-left:8px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;opacity:.9}
 .r b .pt{margin:0;padding:0;color:var(--ink)}
 .gr{font-size:13px;color:var(--soft);font-weight:400}
-details.pts{margin-top:10px;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 14px;font-size:14px}
+details.pts{margin-top:10px;background:rgba(255,255,255,.09);border-radius:14px;padding:10px 14px;font-size:13px}
+details.pts summary{border-radius:8px;outline:none}details.pts summary:focus-visible{outline:2px solid var(--white);outline-offset:4px}
 details.pts summary{cursor:pointer;font-weight:700}
 details.pts table{border-collapse:collapse;margin:10px 0 4px;font-variant-numeric:tabular-nums}
 details.pts th,details.pts td{padding:4px 10px;text-align:right;border-bottom:1px solid rgba(255,255,255,.3)}
@@ -159,6 +170,10 @@ for(const b of keys)b.addEventListener('click',()=>{b.setAttribute('aria-pressed
 try{const k=JSON.parse(localStorage.getItem('tc-k')||'null');if(Array.isArray(k))k.forEach((v,i)=>keys[i]&&keys[i].setAttribute('aria-pressed',v==='false'?'false':'true'))}catch(e){}
 applyKeys();
 document.getElementById('clear').addEventListener('click',()=>{q.value='';draw();q.focus()});
+const tb=[...document.querySelectorAll('.theme button')];
+function setTheme(t,save){const r=document.documentElement;if(t==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);for(const b of tb)b.setAttribute('aria-pressed',String(b.dataset.t===t));if(save)try{localStorage.setItem('tc-t',t)}catch(e){}}
+for(const b of tb)b.addEventListener('click',()=>setTheme(b.dataset.t,1));
+try{const t=localStorage.getItem('tc-t');if(t==='light'||t==='dark')setTheme(t)}catch(e){}
 addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(c=>({Character:c[0],Loved:c[1].map(i=>F[i][0]).join('; '),Liked:c[2].map(i=>F[i][0]).join('; '),Disliked:c[3].map(i=>F[i][0]).join('; ')}))));
 try{setMode(localStorage.getItem('tc-m')==='f'?'f':'c');q.value=localStorage.getItem('tc-q')||''}catch(e){}
 fetch('data.json?v=3').then(r=>r.json()).then(d=>{F=d.f;C=d.c;GR=d.g||[];R=F.map(()=>[[],[],[]]);C.forEach((c,ci)=>[1,2,3].forEach(k=>c[k].forEach(fi=>R[fi][k-1].push(ci))));draw()}).catch(()=>{list.textContent='Could not load the food data.'});
