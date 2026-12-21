@@ -76,6 +76,9 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .fg button img{width:28px;height:28px;object-fit:contain}
 .fg button[aria-pressed=true]{background:var(--white);box-shadow:0 0 0 2px #3a2a3f}
 .fg button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+.fg button.rb{width:auto;height:32px;padding:0 11px;font:inherit;font-size:12.5px;font-weight:700;color:var(--white)}
+.fg button.rb[aria-pressed=true]{color:#3a2a3f}
+.fg.rfg{flex-wrap:wrap!important}
 #freset{flex:none;width:36px;height:36px;margin-left:-4px;display:grid;place-items:center;padding:0;border:0;border-radius:999px;background:light-dark(#3a2a3f,#e6d3dd);color:light-dark(#fbf7f9,#3a2a3f);cursor:pointer;align-self:center}#freset[hidden]{display:none}#freset:focus-visible{outline:3px solid var(--white);outline-offset:2px}
 .lower{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;margin-top:12px;align-items:start}
 @media(max-width:900px){.lower{grid-template-columns:minmax(0,1fr)}}
@@ -307,17 +310,18 @@ const tags=a=>{if(!a)return '';const t=[...a[1],...a[0],...a[2],a[3]];return `<d
 let srt='r';try{if(localStorage.getItem('tc-s')==='p')srt='p'}catch(e){}
 const pv=([i,k])=>GR[i]==null?-1:(PT[k][GR[i]]??-1);
 const flat=c=>{const L=document.getElementById('list'),on=k=>!(L&&L.classList.contains('no-'+k));const it=[...c[1].map(i=>[i,'love']),...c[2].map(i=>[i,'like']),...c[3].map(i=>[i,'hate'])].filter(([,k])=>on(k)).sort((a,b)=>(pv(b)-pv(a))||((GR[b[0]]??0)-(GR[a[0]]??0)));if(!it.length)return '<div class="r byp"><b>Points</b><span class="none">None</span></div>';const g=[];for(const x of it){const v=pv(x);if(!g.length||g[g.length-1][0]!==v)g.push([v,[]]);g[g.length-1][1].push(x)}return g.map(([v,xs])=>`<div class="r byp"><b class="pv">${v<0?'–':'+'+v}</b><div class="fs">${xs.map(([i,k])=>chip(i,k,1,1)).join('')}</div></div>`).join('')};
-const card=c=>`<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp?v=2" alt="" loading="lazy">`:''}<div><h2>${esc(c[0])}<small>${esc(c[5]||'')}</small></h2>${tags(c[6])}</div></header>${srt==='p'?flat(c):`${row('love',c[1],chip)}${row('like',c[2],chip)}${row('hate',c[3],chip)}`}</article>`;
+const card=c0=>{const c=selR.size?[c0[0],c0[1].filter(okF),c0[2].filter(okF),c0[3].filter(okF),...c0.slice(4)]:c0;return `<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp?v=2" alt="" loading="lazy">`:''}<div><h2>${esc(c[0])}<small>${esc(c[5]||'')}</small></h2>${tags(c[6])}</div></header>${srt==='p'?flat(c):`${row('love',c[1],chip)}${row('like',c[2],chip)}${row('hate',c[3],chip)}`}</article>`};
 const fcard=i=>`<article class="c"><header><img src="i/${i}.webp?v=2" alt="" loading="lazy" style="background:none"><h2>${esc(F[i][0])}<small>${esc(F[i][1])}${GR[i]!=null?' · '+GN[GR[i]]:''}</small></h2></header>${row('love',R[i][0].filter(ci=>okA(C[ci][6])),pchip,1,i)}${row('like',R[i][1].filter(ci=>okA(C[ci][6])),pchip,1,i)}${row('hate',R[i][2].filter(ci=>okA(C[ci][6])),pchip,1,i)}</article>`;
 const FG=[['Race',0,['elves','dragons','phantoms','witches','elementals','werebeasts','sprites','mystic']],['Personality',1,['composed','depressed','innocence','madness','vivacious','resonance']],['Role',2,['dps','tank','support']],['Row',3,['front','middle','back','all-rows']]];
 const sel=FG.map(()=>new Set());
+const selR=new Set();const okF=i=>!selR.size||selR.has(GR[i]);
 const fl=document.getElementById('flt');
-fl.innerHTML=FG.map(([lab,,ks],gi)=>`<div class="fg" role="group" aria-label="${lab}"><span>${lab}</span>${ks.map(k=>`<button type="button" data-g="${gi}" data-k="${k}" aria-pressed="false" title="${TL[k]}" aria-label="${TL[k]}"><img src="t/${k}.webp" alt=""></button>`).join('')}</div>`).join('')+'';
+fl.innerHTML=`<div class="fg rfg" role="group" aria-label="Food rarity"><span>Rarity</span>${GN.map((n,gi)=>`<button type="button" class="rb" data-r="${gi}" aria-pressed="false">${n}</button>`).join('')}</div>`+FG.map(([lab,,ks],gi)=>`<div class="fg" role="group" aria-label="${lab}"><span>${lab}</span>${ks.map(k=>`<button type="button" data-g="${gi}" data-k="${k}" aria-pressed="false" title="${TL[k]}" aria-label="${TL[k]}"><img src="t/${k}.webp" alt=""></button>`).join('')}</div>`).join('')+'';
 const fr=document.getElementById('freset');
-fr.addEventListener('click',()=>{sel.forEach(x=>x.clear());fl.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));keys.forEach(x=>x.setAttribute('aria-pressed','true'));applyKeys();frs();draw();document.getElementById('tog').focus()});
+fr.addEventListener('click',()=>{sel.forEach(x=>x.clear());selR.clear();fl.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));keys.forEach(x=>x.setAttribute('aria-pressed','true'));applyKeys();frs();draw();document.getElementById('tog').focus()});
 const okA=a=>{if(!a)return !sel.some(x=>x.size);return FG.every(([,idx],gi)=>{const S=sel[gi];if(!S.size)return true;const v=a[idx];return (Array.isArray(v)?v:[v]).some(x=>S.has(x))})};
-fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;{const S=sel[+b.dataset.g],k=b.dataset.k;S.has(k)?S.delete(k):S.add(k);b.setAttribute('aria-pressed',String(S.has(k)))}frs();draw()});
-const frs=()=>{const n=sel.reduce((a,x)=>a+x.size,0)+keys.filter(x=>x.getAttribute('aria-pressed')==='false').length;fr.hidden=!n;const tn=document.getElementById('tn');tn.textContent=n||'';tn.title=n?n+' active':'';tn.style.display=n?'inline-block':'none'};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r!=null){const r=+b.dataset.r;selR.has(r)?selR.delete(r):selR.add(r);b.setAttribute('aria-pressed',String(selR.has(r)))}else{const S=sel[+b.dataset.g],k=b.dataset.k;S.has(k)?S.delete(k):S.add(k);b.setAttribute('aria-pressed',String(S.has(k)))}frs();draw()});
+const frs=()=>{const n=sel.reduce((a,x)=>a+x.size,0)+selR.size+keys.filter(x=>x.getAttribute('aria-pressed')==='false').length;fr.hidden=!n;const tn=document.getElementById('tn');tn.textContent=n||'';tn.title=n?n+' active':'';tn.style.display=n?'inline-block':'none'};
 const tog=document.getElementById('tog'),low=document.getElementById('lower');
 const setT=o=>{tog.setAttribute('aria-expanded',String(o));low.hidden=!o};
 tog.addEventListener('click',()=>setT(tog.getAttribute('aria-expanded')!=='true'));
@@ -335,12 +339,12 @@ function draw(){
   srtEl.hidden=mode!=='c';
   const t=norm(q.value);
   if(mode==='c'){
-    const hit=C.filter(c=>(!t||norm(c[0]).includes(t)||norm(c[5]||'').includes(t))&&okA(c[6]));
+    const shown=k=>!list.classList.contains('no-'+k);const hit=C.filter(c=>(!t||norm(c[0]).includes(t)||norm(c[5]||'').includes(t))&&okA(c[6])&&(!selR.size||[['love',1],['like',2],['hate',3]].some(([k,j])=>shown(k)&&c[j].some(okF))));
     list.innerHTML=hit.map(card).join('');
     empty.style.display=hit.length?'none':'block';
     count.textContent=`${hit.length} of ${C.length}`;
   }else{
-    const hit=fOrder().filter(i=>!t||norm(F[i][0]).includes(t)||norm(F[i][1]).includes(t));
+    const hit=fOrder().filter(i=>(!t||norm(F[i][0]).includes(t)||norm(F[i][1]).includes(t))&&okF(i));
     list.innerHTML=hit.map(fcard).join('');
     empty.style.display=hit.length?'none':'block';
     count.textContent=`${hit.length} of ${F.length}`;
@@ -354,7 +358,7 @@ for(const b of mbtn)b.addEventListener('click',()=>{if(b.dataset.m===mode)return
 q.addEventListener('input',draw);
 const keys=[...document.querySelectorAll('.key:not(.srt) button')];
 const applyKeys=()=>{for(const b of keys){list.classList.toggle('no-'+b.dataset.k,b.getAttribute('aria-pressed')==='false')}frs();try{localStorage.setItem('tc-k',JSON.stringify(keys.map(b=>b.getAttribute('aria-pressed'))))}catch(e){}};
-for(const b of keys)b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');applyKeys();if(srt==='p')draw()});
+for(const b of keys)b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');applyKeys();if(srt==='p'||selR.size)draw()});
 try{const k=JSON.parse(localStorage.getItem('tc-k')||'null');if(Array.isArray(k))k.forEach((v,i)=>keys[i]&&keys[i].setAttribute('aria-pressed',v==='false'?'false':'true'))}catch(e){}
 applyKeys();
 document.getElementById('clear').addEventListener('click',()=>{q.value='';draw();q.focus()});
