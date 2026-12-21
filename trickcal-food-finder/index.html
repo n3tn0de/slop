@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-<meta name="claude:search" content="A searchable lookup of Trickcal Chibi Go characters and the Banquet Hall foods they love, like and dislike. Type a character's name to filter the cards; each food shows its game icon, English name and Korean name. Works like a game wiki cheat sheet for raising affection.">
+<meta name="claude:search" content="A searchable lookup of Trickcal Chibi Go characters and the Banquet Hall foods they love, like and dislike. Search by character, or by food to see who loves it; each food shows its game icon, English name and Korean name. Works like a game wiki cheat sheet for raising affection.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -35,23 +35,31 @@ header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 #count{font-weight:700}
 .src{margin:16px 0 0;font-size:14px;line-height:1.45;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 14px}.src p{margin:4px 0}.src a{color:#fff;font-weight:700}
 .key{display:flex;gap:8px;flex-wrap:wrap}
-.key button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.key button::before{content:"";width:16px;height:16px;border-radius:5px;border:2px solid currentColor;box-sizing:border-box}
-.key button[aria-pressed=true]::before{background:currentColor;box-shadow:inset 0 0 0 2px var(--btn)}
-.key button[aria-pressed=false]{opacity:.55}
+.key button{font:inherit;font-weight:700;font-size:15px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.key button{padding:0 14px 0 6px}
+.key img{width:34px;height:auto;flex:none}
+.key button[aria-pressed=false]{opacity:.45}.key button[aria-pressed=false] img{filter:grayscale(1)}
+.mode{display:flex;background:rgba(0,0,0,.18);border-radius:999px;padding:4px}
+.mode button{font:inherit;font-weight:700;font-size:15px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#fff;cursor:pointer}
+.mode button[aria-pressed=true]{background:#fff;color:#3a2a3f}
+.mode button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .key button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .key .love{background:var(--love);--btn:var(--love)}.key .like{background:var(--like);--btn:var(--like)}.key .hate{background:var(--hate);--btn:var(--hate)}
 </style>
 <header><div class="wrap">
 <h1>Banquet Hall food finder</h1>
-<p>Search a character to see what to feed them. Loved foods give the biggest affection boost; skip the disliked ones.</p>
+<p>Search a character to see what to feed them, or switch to foods to see who loves a dish. Loved foods give the biggest affection boost; skip the disliked ones.</p>
 <div class="bar">
+<div class="mode" role="group" aria-label="Search by">
+<button type="button" id="m-c" data-m="c" aria-pressed="true">Characters</button>
+<button type="button" id="m-f" data-m="f" aria-pressed="false">Foods</button>
+</div>
 <input id="q" type="search" placeholder="Search character, e.g. Kommy" autocomplete="off" aria-label="Search by character name">
 <button id="clear" type="button">Clear</button>
 <div class="key" role="group" aria-label="Show food groups">
-<button type="button" class="love" data-k="love" aria-pressed="true">Loved</button>
-<button type="button" class="like" data-k="like" aria-pressed="true">Liked</button>
-<button type="button" class="hate" data-k="hate" aria-pressed="true">Disliked</button>
+<button type="button" class="love" data-k="love" aria-pressed="true"><img src="s/love.webp" alt="">Loved</button>
+<button type="button" class="like" data-k="like" aria-pressed="true"><img src="s/like.webp" alt="">Liked</button>
+<button type="button" class="hate" data-k="hate" aria-pressed="true"><img src="s/hate.webp" alt="">Disliked</button>
 </div>
 <span id="count"></span>
 </div>
@@ -69,7 +77,10 @@ main{padding:20px 16px 48px}
 .c header img{width:64px;height:64px;border-radius:16px;background:var(--love);flex:none}
 .c h2{font-size:24px}
 .r{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;border-top:1px dashed var(--line)}
-.r b{font-size:13px;color:var(--soft);padding-top:8px}
+.r b{font-size:13px;color:var(--soft);display:flex;flex-direction:column;align-items:flex-start;gap:2px}.r b img{width:30px;height:auto}
+.r{grid-template-columns:80px minmax(0,1fr)}
+.f.p img{border-radius:10px}
+.c header small{display:block;color:var(--soft);font-size:14px;font-weight:400}
 .fs{display:flex;flex-wrap:wrap;gap:6px}
 .f{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:12px;font-size:14px;line-height:1.2}
 .f img{width:36px;height:36px;flex:none}
@@ -83,7 +94,7 @@ footer a{color:inherit}
 </style>
 <main><div class="wrap">
 <div id="list" aria-live="polite"></div>
-<p id="empty">No character matches that name.</p>
+<p id="empty">Nothing matches that name.</p>
 </div></main>
 
 <script>
@@ -91,18 +102,33 @@ footer a{color:inherit}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list=document.getElementById('list'),q=document.getElementById('q'),count=document.getElementById('count'),empty=document.getElementById('empty');
 let F=[],C=[];
+const S={love:['Loved','Loved by'],like:['Liked','Liked by'],hate:['Disliked','Disliked by']};
+let mode='c',R=[];
 const chip=i=>`<span class="f"><img src="i/${i}.webp" alt="" loading="lazy">${esc(F[i][0])}<small>${esc(F[i][1])}</small></span>`;
-const row=(cls,label,ids)=>`<div class="r ${cls}"><b>${label}</b>${ids.length?`<div class="fs">${ids.map(chip).join('')}</div>`:'<span class="none">None</span>'}</div>`;
-const card=c=>`<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp" alt="" loading="lazy">`:''}<h2>${esc(c[0])}</h2></header>${row('love','Loved',c[1])}${row('like','Liked',c[2])}${row('hate','Disliked',c[3])}</article>`;
-const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+const pchip=i=>`<span class="f p">${C[i][4]!=null?`<img src="p/${C[i][4]}.webp" alt="" loading="lazy">`:''}${esc(C[i][0])}</span>`;
+const row=(cls,ids,fn,by)=>`<div class="r ${cls}"><b><img src="s/${cls}.webp" alt="">${S[cls][by?1:0]}</b>${ids.length?`<div class="fs">${ids.map(fn).join('')}</div>`:'<span class="none">None</span>'}</div>`;
+const card=c=>`<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp" alt="" loading="lazy">`:''}<h2>${esc(c[0])}</h2></header>${row('love',c[1],chip)}${row('like',c[2],chip)}${row('hate',c[3],chip)}</article>`;
+const fcard=i=>`<article class="c"><header><img src="i/${i}.webp" alt="" loading="lazy" style="background:none"><h2>${esc(F[i][0])}<small>${esc(F[i][1])}</small></h2></header>${row('love',R[i][0],pchip,1)}${row('like',R[i][1],pchip,1)}${row('hate',R[i][2],pchip,1)}</article>`;
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]/g,'');
+const fOrder=()=>F.map((f,i)=>i).sort((a,b)=>F[a][0].localeCompare(F[b][0]));
 function draw(){
   const t=norm(q.value);
-  const hit=t?C.filter(c=>norm(c[0]).includes(t)):C;
-  list.innerHTML=hit.map(card).join('');
-  empty.style.display=hit.length?'none':'block';
-  count.textContent=`${hit.length} of ${C.length}`;
-  try{localStorage.setItem('tc-q',q.value)}catch(e){}
+  if(mode==='c'){
+    const hit=t?C.filter(c=>norm(c[0]).includes(t)):C;
+    list.innerHTML=hit.map(card).join('');
+    empty.style.display=hit.length?'none':'block';
+    count.textContent=`${hit.length} of ${C.length}`;
+  }else{
+    const hit=fOrder().filter(i=>!t||norm(F[i][0]).includes(t)||norm(F[i][1]).includes(t));
+    list.innerHTML=hit.map(fcard).join('');
+    empty.style.display=hit.length?'none':'block';
+    count.textContent=`${hit.length} of ${F.length}`;
+  }
+  try{localStorage.setItem('tc-q',q.value);localStorage.setItem('tc-m',mode)}catch(e){}
 }
+const mbtn=[...document.querySelectorAll('.mode button')];
+function setMode(m){mode=m;for(const b of mbtn)b.setAttribute('aria-pressed',String(b.dataset.m===m));q.placeholder=m==='c'?'Search character, e.g. Kommy':'Search food, e.g. Lemon Tea or 레몬차';q.setAttribute('aria-label',m==='c'?'Search by character name':'Search by food name');}
+for(const b of mbtn)b.addEventListener('click',()=>{setMode(b.dataset.m);q.value='';draw();q.focus()});
 q.addEventListener('input',draw);
 const keys=[...document.querySelectorAll('.key button')];
 const applyKeys=()=>{for(const b of keys){list.classList.toggle('no-'+b.dataset.k,b.getAttribute('aria-pressed')==='false')}try{localStorage.setItem('tc-k',JSON.stringify(keys.map(b=>b.getAttribute('aria-pressed'))))}catch(e){}};
@@ -111,8 +137,8 @@ try{const k=JSON.parse(localStorage.getItem('tc-k')||'null');if(Array.isArray(k)
 applyKeys();
 document.getElementById('clear').addEventListener('click',()=>{q.value='';draw();q.focus()});
 addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(c=>({Character:c[0],Loved:c[1].map(i=>F[i][0]).join('; '),Liked:c[2].map(i=>F[i][0]).join('; '),Disliked:c[3].map(i=>F[i][0]).join('; ')}))));
-try{q.value=localStorage.getItem('tc-q')||''}catch(e){}
-fetch('data.json').then(r=>r.json()).then(d=>{F=d.f;C=d.c;draw()}).catch(()=>{list.textContent='Could not load the food data.'});
+try{setMode(localStorage.getItem('tc-m')==='f'?'f':'c');q.value=localStorage.getItem('tc-q')||''}catch(e){}
+fetch('data.json').then(r=>r.json()).then(d=>{F=d.f;C=d.c;R=F.map(()=>[[],[],[]]);C.forEach((c,ci)=>[1,2,3].forEach(k=>c[k].forEach(fi=>R[fi][k-1].push(ci))));draw()}).catch(()=>{list.textContent='Could not load the food data.'});
 }
 </script>
 </body>
