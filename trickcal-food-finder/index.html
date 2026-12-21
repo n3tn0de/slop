@@ -49,13 +49,13 @@ header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 </style>
 <header><div class="wrap">
 <h1>Banquet Hall food finder</h1>
-<p>Search a character to see what to feed them, or switch to foods to see who loves a dish. Loved foods give the biggest affection boost; skip the disliked ones.</p>
+<p>Search an apostle to see what to feed them, or switch to foods to see who loves a dish. Loved foods give the biggest affection boost; skip the disliked ones.</p>
 <div class="bar">
 <div class="mode" role="group" aria-label="Search by">
-<button type="button" id="m-c" data-m="c" aria-pressed="true">Characters</button>
+<button type="button" id="m-c" data-m="c" aria-pressed="true">Apostles</button>
 <button type="button" id="m-f" data-m="f" aria-pressed="false">Foods</button>
 </div>
-<label class="qw"><input id="q" type="search" placeholder="Search character, e.g. Kommy" autocomplete="off" aria-label="Search by character name"><span id="count" aria-live="polite"></span></label>
+<label class="qw"><input id="q" type="search" placeholder="Search apostle, e.g. Kommy" autocomplete="off" aria-label="Search by apostle name"><span id="count" aria-live="polite"></span></label>
 <button id="clear" type="button">Clear</button>
 <div class="key" role="group" aria-label="Show food groups">
 <button type="button" class="love" data-k="love" aria-pressed="true"><img src="s/love.webp" alt="">Loved</button>
@@ -127,7 +127,7 @@ function draw(){
   try{localStorage.setItem('tc-q',q.value);localStorage.setItem('tc-m',mode)}catch(e){}
 }
 const mbtn=[...document.querySelectorAll('.mode button')];
-function setMode(m){mode=m;for(const b of mbtn)b.setAttribute('aria-pressed',String(b.dataset.m===m));q.placeholder=m==='c'?'Search character, e.g. Kommy':'Search food, e.g. Lemon Tea or 레몬차';q.setAttribute('aria-label',m==='c'?'Search by character name':'Search by food name');}
+function setMode(m){mode=m;for(const b of mbtn)b.setAttribute('aria-pressed',String(b.dataset.m===m));q.placeholder=m==='c'?'Search apostle, e.g. Kommy':'Search food, e.g. Lemon Tea or 레몬차';q.setAttribute('aria-label',m==='c'?'Search by apostle name':'Search by food name');}
 for(const b of mbtn)b.addEventListener('click',()=>{setMode(b.dataset.m);q.value='';draw();q.focus()});
 q.addEventListener('input',draw);
 const keys=[...document.querySelectorAll('.key button')];
