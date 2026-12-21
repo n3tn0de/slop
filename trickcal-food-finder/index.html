@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trickcal Banquet Hall food finder</title>
+<meta name="claude:search" content="A searchable lookup of Trickcal Chibi Go characters and the Banquet Hall foods they love, like and dislike. Type a character's name to filter the cards; each food shows its game icon, English name and Korean name. Works like a game wiki cheat sheet for raising affection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6ec,#1d1626);--card:light-dark(#ffffff,#2a2136);--ink:light-dark(#3a2a3f,#f4ebf6);--soft:light-dark(#8a7690,#b9a8be);--pink:light-dark(#ff6fa5,#ff86b5);--love:light-dark(#ffe0ec,#5a2440);--like:light-dark(#e5f4e2,#21412c);--hate:light-dark(#ececf0,#33303c);--line:light-dark(#f1dfd2,#3a2f48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--pink);color:#fff;padding:28px 16px 22px}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(32px,6vw,48px)}
+header p{margin:8px 0 18px;font-size:16px;opacity:.95}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#q{flex:1 1 260px;font:inherit;font-size:17px;padding:12px 16px;min-height:48px;border:0;border-radius:999px;background:#fff;color:#3a2a3f;outline:none}
+#q:focus-visible{box-shadow:0 0 0 3px #3a2a3f}
+#clear{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#3a2a3f;color:#fff;cursor:pointer}
+#clear:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#count{font-weight:700}
+.src{margin:16px 0 0;font-size:14px;line-height:1.45;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 14px}.src p{margin:4px 0}.src a{color:#fff;font-weight:700}
+.key{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:14px;height:14px;border-radius:4px;display:inline-block}
+</style>
+<header><div class="wrap">
+<h1>Banquet Hall food finder</h1>
+<p>Search a character to see what to feed them. Loved foods give the biggest affection boost; skip the disliked ones.</p>
+<div class="bar">
+<input id="q" type="search" placeholder="Search character, e.g. Kommy" autocomplete="off" aria-label="Search by character name">
+<button id="clear" type="button">Clear</button>
+<span id="count"></span>
+</div>
+<div class="src">
+<p><b>Sources:</b> food preferences, food icons and character portraits from <a href="https://lootandwaifus.com/trickcal-chibi-go-favorite-foods/">Trickcal favorite foods &amp; Fab Lab resources</a> on Loot &amp; Waifus, by Sefhi (collected December 2026). Page source on <a href="https://github.com/n3tn0de/slop/tree/main/trickcal-food-finder">GitHub</a>.</p>
+<p><b>Disclaimer:</b> unofficial fan reference, not affiliated with EPIDGames or Bilibili. Trickcal: Chibi Go (Trickcal RE:VIVE) and all its characters, names and artwork are © EPIDGames. English food names are unofficial translations of the Korean in-game names and may differ from the global server.</p>
+</div>
+<div class="key"><span><i style="background:#ffe0ec"></i>Loved</span><span><i style="background:#e5f4e2"></i>Liked</span><span><i style="background:#ececf0"></i>Disliked</span></div>
+</div></header>
+<style>
+main{padding:20px 16px 48px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.c header{all:unset;display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.c header img{width:64px;height:64px;border-radius:16px;background:var(--love);flex:none}
+.c h2{font-size:24px}
+.r{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;border-top:1px dashed var(--line)}
+.r b{font-size:13px;color:var(--soft);padding-top:8px}
+.fs{display:flex;flex-wrap:wrap;gap:6px}
+.f{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:12px;font-size:14px;line-height:1.2}
+.f img{width:36px;height:36px;flex:none}
+.f small{display:block;color:var(--soft);font-size:13px}
+.love .f{background:var(--love)}.like .f{background:var(--like)}.hate .f{background:var(--hate)}
+.none{color:var(--soft);font-size:14px;padding-top:8px}
+#empty{display:none;text-align:center;color:var(--soft);padding:40px 0;font-size:17px}
+footer{color:var(--soft);font-size:13px;padding:0 16px 32px}
+footer a{color:inherit}
+</style>
+<main><div class="wrap">
+<div id="list" aria-live="polite"></div>
+<p id="empty">No character matches that name.</p>
+</div></main>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=document.getElementById('list'),q=document.getElementById('q'),count=document.getElementById('count'),empty=document.getElementById('empty');
+let F=[],C=[];
+const chip=i=>`<span class="f"><img src="i/${i}.webp" alt="" loading="lazy">${esc(F[i][0])}<small>${esc(F[i][1])}</small></span>`;
+const row=(cls,label,ids)=>`<div class="r ${cls}"><b>${label}</b>${ids.length?`<div class="fs">${ids.map(chip).join('')}</div>`:'<span class="none">None</span>'}</div>`;
+const card=c=>`<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp" alt="" loading="lazy">`:''}<h2>${esc(c[0])}</h2></header>${row('love','Loved',c[1])}${row('like','Liked',c[2])}${row('hate','Disliked',c[3])}</article>`;
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function draw(){
+  const t=norm(q.value);
+  const hit=t?C.filter(c=>norm(c[0]).includes(t)):C;
+  list.innerHTML=hit.map(card).join('');
+  empty.style.display=hit.length?'none':'block';
+  count.textContent=`${hit.length} of ${C.length}`;
+  try{localStorage.setItem('tc-q',q.value)}catch(e){}
+}
+q.addEventListener('input',draw);
+document.getElementById('clear').addEventListener('click',()=>{q.value='';draw();q.focus()});
+addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(c=>({Character:c[0],Loved:c[1].map(i=>F[i][0]).join('; '),Liked:c[2].map(i=>F[i][0]).join('; '),Disliked:c[3].map(i=>F[i][0]).join('; ')}))));
+try{q.value=localStorage.getItem('tc-q')||''}catch(e){}
+fetch('data.json').then(r=>r.json()).then(d=>{F=d.f;C=d.c;draw()}).catch(()=>{list.textContent='Could not load the food data.'});
+}
+</script>
+</body>
+</html>
