@@ -93,8 +93,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .key button{padding:0 14px 0 6px}
 .key img{width:34px;height:auto;flex:none}
 .key button[aria-pressed=false]{opacity:.45}.key button[aria-pressed=false] img{filter:grayscale(1)}
-#tog{font:inherit;font-weight:700;font-size:15px;min-height:48px;padding:0 14px 0 18px;border:0;border-radius:999px;background:rgba(0,0,0,.18);color:var(--white);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-#tog svg{transition:transform .2s}#tog[aria-expanded=false] svg{transform:rotate(-90deg)}
+#tog{font:inherit;font-weight:700;font-size:15px;min-height:48px;padding:0 12px 0 14px;border:0;border-radius:999px;background:rgba(0,0,0,.18);color:var(--white);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#tog .chev{transition:transform .2s}#tog[aria-expanded=false] .chev{transform:rotate(-90deg)}
 #tn{font-style:normal;font-size:12px;min-width:20px;height:20px;line-height:20px;border-radius:999px;background:var(--white);color:#3a2a3f;text-align:center;padding:0 5px;display:none}
 .lower[hidden]{display:none!important}
 .mode{display:flex;background:rgba(0,0,0,.18);border-radius:999px;padding:4px}
@@ -124,7 +124,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 <button type="button" id="m-f" data-m="f" aria-pressed="false">Foods</button>
 </div>
 <label class="qw"><input id="q" type="search" placeholder="Search apostle, e.g. Kommy or 코미" autocomplete="off" aria-label="Search by apostle name"><span id="count" aria-live="polite"></span><button id="clear" type="button" aria-label="Clear search" title="Clear"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label>
-<button type="button" id="tog" aria-expanded="true" aria-controls="lower"><span>Filters</span><i id="tn"></i><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" id="tog" aria-expanded="true" aria-controls="lower" aria-label="Filters" title="Filters"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h16l-6.2 7.6V18l-3.6 1.6v-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><i id="tn"></i><svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="sw" id="srt"><button type="button" id="sortb" aria-haspopup="menu" aria-expanded="false" aria-controls="sortm" aria-label="Sort foods" title="Sort foods"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="sortm" role="menu" aria-label="Sort foods" hidden><button type="button" role="menuitemradio" data-s="r" aria-checked="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Rarity</span></button><button type="button" role="menuitemradio" data-s="p" aria-checked="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7M15 8h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Most points</span></button></div></div>
 
 </div>
 <div class="lower" id="lower"><div class="lcol"><div class="key" role="group" aria-label="Show food groups"><span class="kl">Affection</span>
@@ -132,7 +133,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 <button type="button" class="like" data-k="like" aria-pressed="true"><img src="s/like.webp" alt="">Liked</button>
 <button type="button" class="hate" data-k="hate" aria-pressed="true"><img src="s/hate.webp" alt="">Disliked</button>
 </div>
-<div class="key srt" id="srt" role="group" aria-label="Sort foods in cards"><span class="kl">Sort</span><div class="seg"><button type="button" data-s="r" aria-pressed="true">Rarity</button><button type="button" data-s="p" aria-pressed="false">Most points</button></div></div>
+
 <div class="flt" id="flt" aria-label="Filter apostles"></div></div>
 <div class="side"><div class="dbox"><p class="disc"><b>Disclaimer:</b> unofficial fan reference, not affiliated with EPIDGames or Bilibili. Trickcal: Chibi Go (Trickcal RE:VIVE) and all its characters, names and artwork are © EPIDGames. English food names are unofficial translations of the Korean in-game names and may differ from the global server.</p></div>
 <details class="src" id="srcd" open>
@@ -253,6 +254,18 @@ main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 @media(max-width:600px){header{padding-top:max(16px,calc(env(safe-area-inset-top) + 8px));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}main{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
 @media(display-mode:standalone){html,body{overscroll-behavior-y:none}}
 body>header:has(.lower:not([hidden])){padding-bottom:8px}
+.sw{position:relative}.sw[hidden]{display:none}
+#sortb{font:inherit;min-height:48px;padding:0 12px 0 14px;border:0;border-radius:999px;background:rgba(0,0,0,.18);color:var(--white);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+#sortb:hover,#tog:hover{background:rgba(0,0,0,.26)}
+#sortb:focus-visible,#tog:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+#sortb .chev{transition:transform .2s}#sortb[aria-expanded=true] .chev{transform:rotate(180deg)}
+#sortm{position:absolute;right:0;top:calc(100% + 6px);z-index:10;min-width:170px;background:var(--card);color:var(--ink);border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(60,10,40,.3)}
+#sortm[hidden]{display:none}
+#sortm button{font:inherit;font-size:14px;font-weight:700;width:100%;display:flex;align-items:center;gap:10px;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:inherit;cursor:pointer;text-align:left}
+#sortm button:hover,#sortm button:focus-visible{background:light-dark(#fbe7ef,#3b2233);outline:none}
+#sortm button[aria-checked=true]{color:light-dark(#c2366f,#ff9cc4)}
+#sortm button[aria-checked=true]::after{content:"\2713";margin-left:auto}
+@media(max-width:600px){#sortb{min-height:44px}}
 .r.byp{grid-template-columns:minmax(0,1fr) 52px!important}.r.byp>b{order:2;align-items:flex-end;text-align:right}.r.byp>b.pv{padding-top:8px}
 .qw{background:light-dark(#fbf7f9,#3b2233)}
 #q{color:light-dark(#3a2a3f,#f4ebf6)}
@@ -303,9 +316,13 @@ const setT=o=>{tog.setAttribute('aria-expanded',String(o));low.hidden=!o};
 tog.addEventListener('click',()=>setT(tog.getAttribute('aria-expanded')!=='true'));
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]/g,'');
 const fOrder=()=>F.map((f,i)=>i).sort((a,b)=>F[a][0].localeCompare(F[b][0]));
-const srtEl=document.getElementById('srt'),sbtn=[...srtEl.querySelectorAll('button')];
-const setS=v=>{srt=v;sbtn.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===v)));try{localStorage.setItem('tc-s',v)}catch(e){}};
-sbtn.forEach(b=>b.addEventListener('click',()=>{setS(b.dataset.s);draw()}));
+const srtEl=document.getElementById('srt'),sortb=document.getElementById('sortb'),sortm=document.getElementById('sortm'),sbtn=[...sortm.querySelectorAll('button')];
+const openS=o=>{sortm.hidden=!o;sortb.setAttribute('aria-expanded',String(o));if(o)(sbtn.find(b=>b.dataset.s===srt)||sbtn[0]).focus()};
+sortb.addEventListener('click',e=>{e.stopPropagation();openS(sortm.hidden)});
+document.addEventListener('click',e=>{if(!sortm.hidden&&!srtEl.contains(e.target))openS(false)});
+srtEl.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sortm.hidden){openS(false);sortb.focus()}else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&!sortm.hidden){e.preventDefault();const k=sbtn.indexOf(document.activeElement);sbtn[(k+(e.key==='ArrowDown'?1:sbtn.length-1))%sbtn.length].focus()}});
+const setS=v=>{srt=v;sbtn.forEach(b=>b.setAttribute('aria-checked',String(b.dataset.s===v)));sortb.title='Sort: '+(v==='p'?'Most points':'Rarity');try{localStorage.setItem('tc-s',v)}catch(e){}};
+sbtn.forEach(b=>b.addEventListener('click',()=>{setS(b.dataset.s);openS(false);sortb.focus();draw()}));
 setS(srt);
 function draw(){
   srtEl.hidden=mode!=='c';
