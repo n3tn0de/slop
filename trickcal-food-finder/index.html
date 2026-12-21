@@ -76,7 +76,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .fg button img{width:28px;height:28px;object-fit:contain}
 .fg button[aria-pressed=true]{background:var(--white);box-shadow:0 0 0 2px #3a2a3f}
 .fg button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
-#freset{font:inherit;font-size:13px;font-weight:700;min-height:38px;padding:0 14px;border:0;border-radius:999px;background:#3a2a3f;color:var(--white);cursor:pointer;margin:4px 0 0 84px}#freset:disabled{opacity:.45;cursor:default}
+#freset{flex:none;width:36px;height:36px;margin-left:-4px;display:grid;place-items:center;padding:0;border:0;border-radius:999px;background:light-dark(#3a2a3f,#e6d3dd);color:light-dark(#fbf7f9,#3a2a3f);cursor:pointer;align-self:center}#freset[hidden]{display:none}#freset:focus-visible{outline:3px solid var(--white);outline-offset:2px}
 .lower{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;margin-top:12px;align-items:start}
 @media(max-width:900px){.lower{grid-template-columns:minmax(0,1fr)}}
 .lower .flt{margin-top:20px}
@@ -125,6 +125,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 </div>
 <label class="qw"><input id="q" type="search" placeholder="Search apostle, e.g. Kommy or 코미" autocomplete="off" aria-label="Search by apostle name"><span id="count" aria-live="polite"></span><button id="clear" type="button" aria-label="Clear search" title="Clear"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></label>
 <button type="button" id="tog" aria-expanded="true" aria-controls="lower" aria-label="Filters" title="Filters"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h16l-6.2 7.6V18l-3.6 1.6v-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><i id="tn"></i><svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" id="freset" aria-label="Clear all filters" title="Clear all filters" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 <div class="sw" id="srt"><button type="button" id="sortb" aria-haspopup="menu" aria-expanded="false" aria-controls="sortm" aria-label="Sort foods" title="Sort foods"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="sortm" role="menu" aria-label="Sort foods" hidden><button type="button" role="menuitemradio" data-s="r" aria-checked="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Rarity</span></button><button type="button" role="menuitemradio" data-s="p" aria-checked="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7M15 8h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Most points</span></button></div></div>
 
 </div>
@@ -232,7 +233,7 @@ header h1{font-size:26px;line-height:1.1}
 .srt{margin-top:12px}
 .flt{gap:10px}.lower .flt{margin-top:14px}
 .fg{gap:5px}
-#freset{margin:4px 0 0}
+
 .src{padding:10px 12px}
 main{padding:12px 10px 80px}
 #list{gap:10px}
@@ -306,11 +307,12 @@ const fcard=i=>`<article class="c"><header><img src="i/${i}.webp?v=2" alt="" loa
 const FG=[['Race',0,['elves','dragons','phantoms','witches','elementals','werebeasts','sprites','mystic']],['Personality',1,['composed','depressed','innocence','madness','vivacious','resonance']],['Role',2,['dps','tank','support']],['Row',3,['front','middle','back','all-rows']]];
 const sel=FG.map(()=>new Set());
 const fl=document.getElementById('flt');
-fl.innerHTML=FG.map(([lab,,ks],gi)=>`<div class="fg" role="group" aria-label="${lab}"><span>${lab}</span>${ks.map(k=>`<button type="button" data-g="${gi}" data-k="${k}" aria-pressed="false" title="${TL[k]}" aria-label="${TL[k]}"><img src="t/${k}.webp" alt=""></button>`).join('')}</div>`).join('')+'<button type="button" id="freset">Clear all filters</button>';
+fl.innerHTML=FG.map(([lab,,ks],gi)=>`<div class="fg" role="group" aria-label="${lab}"><span>${lab}</span>${ks.map(k=>`<button type="button" data-g="${gi}" data-k="${k}" aria-pressed="false" title="${TL[k]}" aria-label="${TL[k]}"><img src="t/${k}.webp" alt=""></button>`).join('')}</div>`).join('')+'';
 const fr=document.getElementById('freset');
+fr.addEventListener('click',()=>{sel.forEach(x=>x.clear());fl.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));keys.forEach(x=>x.setAttribute('aria-pressed','true'));applyKeys();frs();draw();document.getElementById('tog').focus()});
 const okA=a=>{if(!a)return !sel.some(x=>x.size);return FG.every(([,idx],gi)=>{const S=sel[gi];if(!S.size)return true;const v=a[idx];return (Array.isArray(v)?v:[v]).some(x=>S.has(x))})};
-fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b===fr){sel.forEach(x=>x.clear());fl.querySelectorAll('[aria-pressed]').forEach(x=>x.setAttribute('aria-pressed','false'));keys.forEach(x=>x.setAttribute('aria-pressed','true'));applyKeys()}else{const S=sel[+b.dataset.g],k=b.dataset.k;S.has(k)?S.delete(k):S.add(k);b.setAttribute('aria-pressed',String(S.has(k)))}frs();draw()});
-const frs=()=>{const n=sel.reduce((a,x)=>a+x.size,0)+keys.filter(x=>x.getAttribute('aria-pressed')==='false').length;fr.disabled=!n;const tn=document.getElementById('tn');tn.textContent=n||'';tn.title=n?n+' active':'';tn.style.display=n?'inline-block':'none'};
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;{const S=sel[+b.dataset.g],k=b.dataset.k;S.has(k)?S.delete(k):S.add(k);b.setAttribute('aria-pressed',String(S.has(k)))}frs();draw()});
+const frs=()=>{const n=sel.reduce((a,x)=>a+x.size,0)+keys.filter(x=>x.getAttribute('aria-pressed')==='false').length;fr.hidden=!n;const tn=document.getElementById('tn');tn.textContent=n||'';tn.title=n?n+' active':'';tn.style.display=n?'inline-block':'none'};
 const tog=document.getElementById('tog'),low=document.getElementById('lower');
 const setT=o=>{tog.setAttribute('aria-expanded',String(o));low.hidden=!o};
 tog.addEventListener('click',()=>setT(tog.getAttribute('aria-expanded')!=='true'));
