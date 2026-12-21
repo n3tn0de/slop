@@ -6,8 +6,8 @@
  "start_url": "/trickcal-food-finder/",
  "scope": "/trickcal-food-finder/",
  "display": "standalone",
- "background_color": "#ff6fa5",
- "theme_color": "#ff6fa5",
+ "background_color": "#e04f8a",
+ "theme_color": "#e04f8a",
  "lang": "en",
  "icons": [
   {
