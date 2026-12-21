@@ -68,7 +68,7 @@ header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 <button type="button" id="m-c" data-m="c" aria-pressed="true">Apostles</button>
 <button type="button" id="m-f" data-m="f" aria-pressed="false">Foods</button>
 </div>
-<label class="qw"><input id="q" type="search" placeholder="Search apostle, e.g. Kommy" autocomplete="off" aria-label="Search by apostle name"><span id="count" aria-live="polite"></span></label>
+<label class="qw"><input id="q" type="search" placeholder="Search apostle, e.g. Kommy or 코미" autocomplete="off" aria-label="Search by apostle name"><span id="count" aria-live="polite"></span></label>
 <button id="clear" type="button">Clear</button>
 <div class="key" role="group" aria-label="Show food groups">
 <button type="button" class="love" data-k="love" aria-pressed="true"><img src="s/love.webp" alt="">Loved</button>
@@ -103,7 +103,9 @@ main{padding:20px 16px 48px}
 .r b{font-size:13px;color:var(--soft);display:flex;flex-direction:column;align-items:flex-start;gap:2px}.r b img{width:30px;height:auto}
 .r{grid-template-columns:80px minmax(0,1fr)}
 .f.p img{border-radius:10px}
-.c header small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+.c header small{display:block;color:var(--soft);font-size:14px;font-weight:400;font-family:Nunito,system-ui,sans-serif;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center}.tags img{width:24px;height:24px;object-fit:contain}
+.tt{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--hate);color:var(--ink)}
 .fs{display:flex;flex-wrap:wrap;gap:6px}
 .f{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:12px;font-size:14px;line-height:1.2}
 .f img{width:36px;height:36px;flex:none}
@@ -144,14 +146,18 @@ const pt=(k,i)=>{const v=GR[i]==null?null:PT[k][GR[i]];return v==null?'':`<span 
 const chip=(i,k)=>`<span class="f"><img src="i/${i}.webp" alt="" loading="lazy"><span>${esc(F[i][0])}<small>${esc(F[i][1])}${GR[i]!=null?' · '+GN[GR[i]]:''}</small></span>${pt(k,i)}</span>`;
 const pchip=i=>`<span class="f p">${C[i][4]!=null?`<img src="p/${C[i][4]}.webp" alt="">`:''}${esc(C[i][0])}</span>`;
 const row=(cls,ids,fn,by,fi)=>`<div class="r ${cls}"><b><img src="s/${cls}.webp" alt="">${S[cls][by?1:0]}${by?pt(cls,fi):''}</b>${ids.length?`<div class="fs">${(by?ids:[...ids].sort((x,y)=>(GR[y]??0)-(GR[x]??0))).map(x=>fn(x,cls)).join('')}</div>`:'<span class="none">None</span>'}</div>`;
-const card=c=>`<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp" alt="" loading="lazy">`:''}<h2>${esc(c[0])}</h2></header>${row('love',c[1],chip)}${row('like',c[2],chip)}${row('hate',c[3],chip)}</article>`;
+const TL={elves:'Elf',dragons:'Dragon',phantoms:'Phantom',witches:'Witch',elementals:'Elemental',werebeasts:'Werebeast',sprites:'Sprite',mystic:'Mystic',eldyne:'Eldyne',composed:'Composed',depressed:'Depressed',innocence:'Innocent',madness:'Mad',vivacious:'Vivacious',resonance:'Resonance',dreamland:'Dreamland',dps:'DPS',tank:'Tank',support:'Support',healing:'Healing',front:'Front row',middle:'Middle row',back:'Back row','all-rows':'All rows'};
+const ICON=new Set(['elves','dragons','phantoms','witches','elementals','werebeasts','sprites','mystic','composed','depressed','innocence','madness','vivacious','resonance','dps','tank','support','front','middle','back','all-rows']);
+const tag=k=>ICON.has(k)?`<img src="t/${k}.webp" alt="${TL[k]}" title="${TL[k]}">`:`<span class="tt">${TL[k]||esc(k)}</span>`;
+const tags=a=>a?`<div class="tags">${[...a[1],...a[0],...a[2],a[3]].map(tag).join('')}</div>`:'';
+const card=c=>`<article class="c"><header>${c[4]!=null?`<img src="p/${c[4]}.webp" alt="" loading="lazy">`:''}<div><h2>${esc(c[0])}<small>${esc(c[5]||'')}</small></h2>${tags(c[6])}</div></header>${row('love',c[1],chip)}${row('like',c[2],chip)}${row('hate',c[3],chip)}</article>`;
 const fcard=i=>`<article class="c"><header><img src="i/${i}.webp" alt="" loading="lazy" style="background:none"><h2>${esc(F[i][0])}<small>${esc(F[i][1])}${GR[i]!=null?' · '+GN[GR[i]]:''}</small></h2></header>${row('love',R[i][0],pchip,1,i)}${row('like',R[i][1],pchip,1,i)}${row('hate',R[i][2],pchip,1,i)}</article>`;
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]/g,'');
 const fOrder=()=>F.map((f,i)=>i).sort((a,b)=>F[a][0].localeCompare(F[b][0]));
 function draw(){
   const t=norm(q.value);
   if(mode==='c'){
-    const hit=t?C.filter(c=>norm(c[0]).includes(t)):C;
+    const hit=t?C.filter(c=>norm(c[0]).includes(t)||norm(c[5]||'').includes(t)):C;
     list.innerHTML=hit.map(card).join('');
     empty.style.display=hit.length?'none':'block';
     count.textContent=`${hit.length} of ${C.length}`;
@@ -164,7 +170,7 @@ function draw(){
   try{localStorage.setItem('tc-q',q.value);localStorage.setItem('tc-m',mode)}catch(e){}
 }
 const mbtn=[...document.querySelectorAll('.mode button')];
-function setMode(m){mode=m;for(const b of mbtn)b.setAttribute('aria-pressed',String(b.dataset.m===m));q.placeholder=m==='c'?'Search apostle, e.g. Kommy':'Search food, e.g. Lemon Tea or 레몬차';q.setAttribute('aria-label',m==='c'?'Search by apostle name':'Search by food name');}
+function setMode(m){mode=m;for(const b of mbtn)b.setAttribute('aria-pressed',String(b.dataset.m===m));q.placeholder=m==='c'?'Search apostle, e.g. Kommy or 코미':'Search food, e.g. Lemon Tea or 레몬차';q.setAttribute('aria-label',m==='c'?'Search by apostle name':'Search by food name');}
 for(const b of mbtn)b.addEventListener('click',()=>{setMode(b.dataset.m);q.value='';draw();q.focus()});
 q.addEventListener('input',draw);
 const keys=[...document.querySelectorAll('.key button')];
@@ -179,7 +185,7 @@ for(const b of tb)b.addEventListener('click',()=>setTheme(b.dataset.t,1));
 try{const t=localStorage.getItem('tc-t');if(t==='light'||t==='dark')setTheme(t)}catch(e){}
 addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(c=>({Character:c[0],Loved:c[1].map(i=>F[i][0]).join('; '),Liked:c[2].map(i=>F[i][0]).join('; '),Disliked:c[3].map(i=>F[i][0]).join('; ')}))));
 try{setMode(localStorage.getItem('tc-m')==='f'?'f':'c');q.value=localStorage.getItem('tc-q')||''}catch(e){}
-fetch('data.json?v=3').then(r=>r.json()).then(d=>{F=d.f;C=d.c;GR=d.g||[];R=F.map(()=>[[],[],[]]);C.forEach((c,ci)=>[1,2,3].forEach(k=>c[k].forEach(fi=>R[fi][k-1].push(ci))));draw()}).catch(()=>{list.textContent='Could not load the food data.'});
+fetch('data.json?v=4').then(r=>r.json()).then(d=>{F=d.f;C=d.c;GR=d.g||[];R=F.map(()=>[[],[],[]]);C.forEach((c,ci)=>[1,2,3].forEach(k=>c[k].forEach(fi=>R[fi][k-1].push(ci))));draw()}).catch(()=>{list.textContent='Could not load the food data.'});
 }
 </script>
 </body>
