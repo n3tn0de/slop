@@ -29,9 +29,13 @@ header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 #clear:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #count{font-weight:700}
 .src{margin:16px 0 0;font-size:14px;line-height:1.45;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 14px}.src p{margin:4px 0}.src a{color:#fff;font-weight:700}
-.key{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:14px}
-.key span{display:inline-flex;align-items:center;gap:6px}
-.key i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.key{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.key button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.key button::before{content:"";width:16px;height:16px;border-radius:5px;border:2px solid currentColor;box-sizing:border-box}
+.key button[aria-pressed=true]::before{background:currentColor;box-shadow:inset 0 0 0 2px var(--btn)}
+.key button[aria-pressed=false]{opacity:.55}
+.key button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.key .love{background:var(--love);--btn:var(--love)}.key .like{background:var(--like);--btn:var(--like)}.key .hate{background:var(--hate);--btn:var(--hate)}
 </style>
 <header><div class="wrap">
 <h1>Banquet Hall food finder</h1>
@@ -45,7 +49,11 @@ header p{margin:8px 0 18px;font-size:16px;opacity:.95}
 <p><b>Sources:</b> food preferences, food icons and character portraits from <a href="https://lootandwaifus.com/trickcal-chibi-go-favorite-foods/">Trickcal favorite foods &amp; Fab Lab resources</a> on Loot &amp; Waifus, by Sefhi (collected December 2026). Page source on <a href="https://github.com/n3tn0de/slop/tree/main/trickcal-food-finder">GitHub</a>.</p>
 <p><b>Disclaimer:</b> unofficial fan reference, not affiliated with EPIDGames or Bilibili. Trickcal: Chibi Go (Trickcal RE:VIVE) and all its characters, names and artwork are © EPIDGames. English food names are unofficial translations of the Korean in-game names and may differ from the global server.</p>
 </div>
-<div class="key"><span><i style="background:#ffe0ec"></i>Loved</span><span><i style="background:#e5f4e2"></i>Liked</span><span><i style="background:#ececf0"></i>Disliked</span></div>
+<div class="key" role="group" aria-label="Show food groups">
+<button type="button" class="love" data-k="love" aria-pressed="true">Loved</button>
+<button type="button" class="like" data-k="like" aria-pressed="true">Liked</button>
+<button type="button" class="hate" data-k="hate" aria-pressed="true">Disliked</button>
+</div>
 </div></header>
 <style>
 main{padding:20px 16px 48px}
@@ -62,6 +70,7 @@ main{padding:20px 16px 48px}
 .f small{display:block;color:var(--soft);font-size:13px}
 .love .f{background:var(--love)}.like .f{background:var(--like)}.hate .f{background:var(--hate)}
 .none{color:var(--soft);font-size:14px;padding-top:8px}
+#list.no-love .love,#list.no-like .like,#list.no-hate .hate{display:none}
 #empty{display:none;text-align:center;color:var(--soft);padding:40px 0;font-size:17px}
 footer{color:var(--soft);font-size:13px;padding:0 16px 32px}
 footer a{color:inherit}
@@ -89,6 +98,11 @@ function draw(){
   try{localStorage.setItem('tc-q',q.value)}catch(e){}
 }
 q.addEventListener('input',draw);
+const keys=[...document.querySelectorAll('.key button')];
+const applyKeys=()=>{for(const b of keys){list.classList.toggle('no-'+b.dataset.k,b.getAttribute('aria-pressed')==='false')}try{localStorage.setItem('tc-k',JSON.stringify(keys.map(b=>b.getAttribute('aria-pressed'))))}catch(e){}};
+for(const b of keys)b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');applyKeys()});
+try{const k=JSON.parse(localStorage.getItem('tc-k')||'null');if(Array.isArray(k))k.forEach((v,i)=>keys[i]&&keys[i].setAttribute('aria-pressed',v==='false'?'false':'true'))}catch(e){}
+applyKeys();
 document.getElementById('clear').addEventListener('click',()=>{q.value='';draw();q.focus()});
 addEventListener('claude:export',e=>e.detail.setRows('#list',C.map(c=>({Character:c[0],Loved:c[1].map(i=>F[i][0]).join('; '),Liked:c[2].map(i=>F[i][0]).join('; '),Disliked:c[3].map(i=>F[i][0]).join('; ')}))));
 try{q.value=localStorage.getItem('tc-q')||''}catch(e){}
