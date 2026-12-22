@@ -182,7 +182,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 </div></header>
 <style>
 main{padding:20px 16px 48px}
-@media(min-width:700px){body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}body>header{flex:none}main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}}
+@media(min-width:700px){body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}body>header{flex:none}main{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+@media (max-height:640px){body{height:auto;overflow:visible}main{flex:none;overflow:visible}}}
 .top{margin-bottom:14px}
 .tl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 #share{font:inherit;font-weight:700;font-size:14px;min-height:40px;padding:0 14px 0 12px;border:0;border-radius:999px;background:rgba(0,0,0,.18);color:var(--white);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
