@@ -77,6 +77,34 @@ system.onchange = showTheme;
 showTheme();
 button.hidden = false;
 
+// Animated tab icon: browsers do not play animated icon files, so swap the frames by hand.
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const strip = new Image();
+strip.src = 'favicon-frames.png';
+strip.decode().then(() => {
+  const size = strip.height;
+  const canvas = Object.assign(document.createElement('canvas'), { width: size, height: size });
+  const ctx = canvas.getContext('2d');
+  const frames = Array.from({ length: strip.width / size }, (_, i) => {
+    ctx.drawImage(strip, -i * size, 0);
+    return canvas.toDataURL();
+  });
+  const icon = Object.assign(document.createElement('link'), { rel: 'icon', type: 'image/png', href: frames[0] });
+  let i = 0, timer;
+  const play = () => {
+    clearInterval(timer);
+    if (document.hidden || still.matches) { icon.href = frames[i = 0]; return; }
+    if (!icon.isConnected) {
+      document.querySelectorAll('link[rel=icon]').forEach(link => link.remove());
+      document.head.append(icon);
+    }
+    timer = setInterval(() => { icon.href = frames[i = (i + 1) % frames.length]; }, 320);
+  };
+  document.addEventListener('visibilitychange', play);
+  still.addEventListener('change', play);
+  play();
+}).catch(console.warn);
+
 // Reads a page only up to </head>: the preview tags are there, and pages can be large.
 async function head(url) {
   const res = await fetch(url);
