@@ -21,13 +21,24 @@
 
 <link rel="preload" href="fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-mono.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Before the first paint: use the theme chosen with the button, otherwise the device's.
+try { document.documentElement.dataset.theme = localStorage.getItem('slop-theme') ?? '' } catch {}
+</script>
 <style>
 @font-face{font-family:"VT323";src:url(fonts/vt323.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light dark}
+:root{color-scheme:light dark;background:light-dark(#f7f5ef,#000);color:light-dark(#1c1b18,#fff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 body{margin:0 auto;max-width:720px;padding:40px 16px;font:16px/1.6 "IBM Plex Mono",ui-monospace,monospace}
 header{display:flex;align-items:center;gap:16px;margin:0 0 16px}
-header img{width:72px;height:72px}
+header img{width:70px;height:75px}
+#theme{display:grid;place-items:center;width:44px;height:44px;margin:0 0 0 auto;padding:0;border:0;border-radius:12px;background:none;color:inherit;cursor:pointer}
+#theme[hidden]{display:none}
+#theme:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+#theme:focus-visible{outline:3px solid #7fb52f}
+#theme.dark .moon,#theme:not(.dark) .sun{display:none}
 h1,li b{font-family:"VT323",ui-monospace,monospace;font-weight:400}
 h1{font-size:72px;line-height:1;margin:0}
 a{color:inherit}
@@ -41,13 +52,31 @@ li small{display:block;margin-top:4px;font-size:14px;font-weight:400;line-height
 .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:-14px -18px 14px;background:color-mix(in srgb,currentColor 8%,transparent)}
 .shots img{display:block;flex:0 0 100%;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;scroll-snap-align:start}
 </style></head>
-<body><header><img src="slop.svg?v=2" alt="" width="72" height="72"><h1>slop</h1></header>
+<body><header><img src="slop.svg?v=3" alt="" width="70" height="75"><h1>slop</h1><button id="theme" type="button" hidden><svg class="sun" viewBox="0 0 11 11" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M5 0h1v1h-1zM1 1h1v1h-1zM5 1h1v1h-1zM9 1h1v1h-1zM2 2h1v1h-1zM8 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM2 8h1v1h-1zM8 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM5 10h1v1h-1z"/></svg><svg class="moon" viewBox="0 0 11 11" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1z"/></svg></button></header>
 <p>Small pages made with AI. Source: <a href="https://github.com/n3tn0de/slop">github.com/n3tn0de/slop</a>.</p>
 <ul>
 <!-- pages: one <li> per folder, newest first. The script below adds the picture and text from the page's own og: tags. -->
 <li><a href="/trickcal-food-finder/"><b>Trickcal Banquet Hall food finder</b></a></li>
 </ul>
 <script type="module">
+const root = document.documentElement;
+const button = document.getElementById('theme');
+const system = matchMedia('(prefers-color-scheme:dark)');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+function showTheme() {
+  button.classList.toggle('dark', isDark());
+  button.title = isDark() ? 'Switch to light theme' : 'Switch to dark theme';
+  button.setAttribute('aria-label', button.title);
+}
+button.onclick = () => {
+  root.dataset.theme = isDark() ? 'light' : 'dark';
+  try { localStorage.setItem('slop-theme', root.dataset.theme); } catch {}
+  showTheme();
+};
+system.onchange = showTheme;
+showTheme();
+button.hidden = false;
+
 // Reads a page only up to </head>: the preview tags are there, and pages can be large.
 async function head(url) {
   const res = await fetch(url);
