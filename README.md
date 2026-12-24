@@ -6,4 +6,4 @@ Small static pages made with Claude, served at https://slop.n3tn0.de via GitHub 
 
 Each page lives in its own folder at `slop.n3tn0.de/<folder>`.
 
-Code is MIT licensed (see [LICENSE](LICENSE)). Game artwork, icons and names in `trickcal-food-finder/` belong to EPIDGames and are not covered by it.
+Code is MIT licensed (see [LICENSE](LICENSE)). Game artwork, icons and names in `trickcal-food-finder/` belong to EPIDGames and are not covered by it. The heading font, Jersey 10, is under the [SIL Open Font License](fonts/jersey-10-OFL.txt).
