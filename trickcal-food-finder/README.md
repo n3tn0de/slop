@@ -12,7 +12,7 @@ A small static page for picking Banquet Hall food in Trickcal: Chibi Go (Trickca
 - Switch to **Foods** to see which apostles love, like or dislike a dish
 - Rarity and affection points for every food
 - Sort an apostle's foods by **Affection** or by **Most points**
-- Filter by race, personality, role and row
+- Filter by race, personality, role and row, or show only apostles released on the Global server
 - Light, dark and system theme
 
 | Sorted by most points | Sorted by affection |
